@@ -1,0 +1,2288 @@
+schema = "https://github.com/ASSERT-KTH/assert-research-agent/blob/main/schemas/audit-v1.json"
+
+[paper]
+tex = ["VerifyLoop-V5.tex"]
+
+[results]
+files = ["tables.json"]
+instruments = ["tables.py"]
+
+# Manuscript through the controlled follow-up.
+
+[[numbers.allow]]
+value = "123449"
+reason = "Hexadecimal ink colour in the TeX preamble."
+file = "VerifyLoop-V5.tex"
+line = 4
+occurrence = 1
+
+[[numbers.allow]]
+value = "20"
+reason = "Day in the manuscript date, 20 December 2026."
+file = "VerifyLoop-V5.tex"
+line = 15
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "Year in the manuscript date, 20 December 2026."
+file = "VerifyLoop-V5.tex"
+line = 15
+occurrence = 1
+
+[[numbers.derive]]
+value = "24"
+expr = "tables.controlled.table1.types"
+file = "VerifyLoop-V5.tex"
+line = 22
+occurrence = 1
+
+[[numbers.derive]]
+value = "21"
+expr = "tables.controlled.table1.project"
+file = "VerifyLoop-V5.tex"
+line = 22
+occurrence = 1
+
+[[numbers.derive]]
+value = "36"
+expr = "tables.controlled.followup.trials"
+file = "VerifyLoop-V5.tex"
+line = 22
+occurrence = 1
+
+[[numbers.derive]]
+value = "26"
+expr = "tables.historical.table4.v5.selected"
+file = "VerifyLoop-V5.tex"
+line = 24
+occurrence = 1
+
+[[numbers.derive]]
+value = "12"
+expr = "tables.historical.table4.v5.repositories"
+file = "VerifyLoop-V5.tex"
+line = 24
+occurrence = 1
+
+[[numbers.derive]]
+value = "16"
+expr = "tables.historical.table4.v5.eligible"
+file = "VerifyLoop-V5.tex"
+line = 24
+occurrence = 1
+
+[[numbers.derive]]
+value = "18"
+expr = "tables.controlled.original"
+file = "VerifyLoop-V5.tex"
+line = 50
+occurrence = 1
+
+[[numbers.derive]]
+value = "18"
+expr = "tables.controlled.original"
+file = "VerifyLoop-V5.tex"
+line = 50
+occurrence = 2
+
+[[numbers.derive]]
+value = "36"
+expr = "tables.controlled.seeded"
+file = "VerifyLoop-V5.tex"
+line = 50
+occurrence = 1
+
+[[numbers.derive]]
+value = "18"
+expr = "tables.controlled.seeded / 2"
+file = "VerifyLoop-V5.tex"
+line = 50
+occurrence = 3
+
+[[numbers.derive]]
+value = "54"
+expr = "tables.controlled.replay.agreement"
+file = "VerifyLoop-V5.tex"
+line = 50
+occurrence = 1
+
+[[numbers.derive]]
+value = "24"
+expr = "tables.controlled.table1.types"
+file = "VerifyLoop-V5.tex"
+line = 53
+occurrence = 1
+
+[[numbers.derive]]
+value = "72"
+expr = "tables.controlled.applications"
+file = "VerifyLoop-V5.tex"
+line = 53
+occurrence = 1
+
+[[numbers.derive]]
+value = "72"
+expr = "tables.controlled.applications"
+file = "VerifyLoop-V5.tex"
+line = 53
+occurrence = 2
+
+[[numbers.derive]]
+value = "24"
+expr = "tables.controlled.table1.types"
+file = "VerifyLoop-V5.tex"
+line = 58
+occurrence = 1
+
+[[numbers.derive]]
+value = "24"
+expr = "tables.controlled.table1.types"
+file = "VerifyLoop-V5.tex"
+line = 63
+occurrence = 1
+
+[[numbers.derive]]
+value = "72"
+expr = "tables.controlled.applications"
+file = "VerifyLoop-V5.tex"
+line = 63
+occurrence = 1
+
+[[numbers.derive]]
+value = "20"
+expr = "tables.controlled.table1.both"
+file = "VerifyLoop-V5.tex"
+line = 70
+occurrence = 1
+
+[[numbers.derive]]
+value = "1"
+expr = "tables.controlled.table1.first_only"
+file = "VerifyLoop-V5.tex"
+line = 70
+occurrence = 1
+
+[[numbers.derive]]
+value = "21"
+expr = "tables.controlled.table1.project"
+file = "VerifyLoop-V5.tex"
+line = 70
+occurrence = 1
+
+[[numbers.derive]]
+value = "1"
+expr = "tables.controlled.table1.second_only"
+file = "VerifyLoop-V5.tex"
+line = 71
+occurrence = 1
+
+[[numbers.derive]]
+value = "2"
+expr = "tables.controlled.table1.neither"
+file = "VerifyLoop-V5.tex"
+line = 71
+occurrence = 1
+
+[[numbers.derive]]
+value = "3"
+expr = "tables.controlled.table1.project_misses"
+file = "VerifyLoop-V5.tex"
+line = 71
+occurrence = 1
+
+[[numbers.derive]]
+value = "21"
+expr = "tables.controlled.table1.judge"
+file = "VerifyLoop-V5.tex"
+line = 73
+occurrence = 1
+
+[[numbers.derive]]
+value = "3"
+expr = "tables.controlled.table1.judge_misses"
+file = "VerifyLoop-V5.tex"
+line = 73
+occurrence = 1
+
+[[numbers.derive]]
+value = "24"
+expr = "tables.controlled.table1.types"
+file = "VerifyLoop-V5.tex"
+line = 73
+occurrence = 1
+
+[[numbers.derive]]
+value = "8"
+expr = "tables.controlled.table1.smoke"
+file = "VerifyLoop-V5.tex"
+line = 80
+occurrence = 1
+
+[[numbers.derive]]
+value = "20"
+expr = "tables.controlled.table1.acceptance"
+file = "VerifyLoop-V5.tex"
+line = 80
+occurrence = 1
+
+[[numbers.derive]]
+value = "21"
+expr = "tables.controlled.table1.project"
+file = "VerifyLoop-V5.tex"
+line = 80
+occurrence = 1
+
+[[numbers.derive]]
+value = "21"
+expr = "tables.controlled.table1.judge"
+file = "VerifyLoop-V5.tex"
+line = 80
+occurrence = 2
+
+[[numbers.allow]]
+value = "1"
+reason = "First index of the finite sum over mutation types."
+file = "VerifyLoop-V5.tex"
+line = 82
+occurrence = 1
+
+[[numbers.derive]]
+value = "24"
+expr = "tables.controlled.table1.types"
+file = "VerifyLoop-V5.tex"
+line = 82
+occurrence = 1
+
+[[numbers.allow]]
+value = "1"
+reason = "Unit constant in the complement of the indicator for a judge pass."
+file = "VerifyLoop-V5.tex"
+line = 82
+occurrence = 2
+
+[[numbers.derive]]
+value = "1"
+expr = "tables.controlled.table1.second_only"
+file = "VerifyLoop-V5.tex"
+line = 82
+occurrence = 3
+
+[[numbers.derive]]
+value = "22"
+expr = "tables.controlled.table1.union"
+file = "VerifyLoop-V5.tex"
+line = 84
+occurrence = 1
+
+[[numbers.derive]]
+value = "24"
+expr = "tables.controlled.table1.types"
+file = "VerifyLoop-V5.tex"
+line = 84
+occurrence = 1
+
+[[numbers.derive]]
+value = "91.7%"
+expr = "tables.controlled.table1.union / tables.controlled.table1.types"
+file = "VerifyLoop-V5.tex"
+line = 84
+occurrence = 1
+
+[[numbers.derive]]
+value = "21"
+expr = "tables.controlled.table1.project"
+file = "VerifyLoop-V5.tex"
+line = 84
+occurrence = 1
+
+[[numbers.derive]]
+value = "24"
+expr = "tables.controlled.table1.types"
+file = "VerifyLoop-V5.tex"
+line = 84
+occurrence = 2
+
+[[numbers.derive]]
+value = "87.5%"
+expr = "tables.controlled.table1.project / tables.controlled.table1.types"
+file = "VerifyLoop-V5.tex"
+line = 84
+occurrence = 1
+
+[[numbers.derive]]
+value = "22"
+expr = "tables.controlled.table1.agreement"
+file = "VerifyLoop-V5.tex"
+line = 84
+occurrence = 2
+
+[[numbers.derive]]
+value = "22"
+expr = "tables.controlled.table1.agreement"
+file = "VerifyLoop-V5.tex"
+line = 84
+occurrence = 3
+
+[[numbers.derive]]
+value = "22"
+expr = "tables.controlled.table1.union"
+file = "VerifyLoop-V5.tex"
+line = 84
+occurrence = 4
+
+[[numbers.derive]]
+value = "24"
+expr = "tables.controlled.table1.types"
+file = "VerifyLoop-V5.tex"
+line = 87
+occurrence = 1
+
+[[numbers.derive]]
+value = "3"
+expr = "tables.controlled.table1.project_misses"
+file = "VerifyLoop-V5.tex"
+line = 87
+occurrence = 1
+
+[[numbers.allow]]
+value = "2"
+reason = "Exponent in the illustrative product of two equal marginal miss rates."
+file = "VerifyLoop-V5.tex"
+line = 87
+occurrence = 1
+
+[[numbers.derive]]
+value = "0.375"
+expr = "tables.controlled.table1.project_misses * tables.controlled.table1.judge_misses / tables.controlled.table1.types"
+file = "VerifyLoop-V5.tex"
+line = 87
+occurrence = 1
+
+[[numbers.derive]]
+value = "22"
+expr = "tables.controlled.drop_exceptions.types"
+file = "VerifyLoop-V5.tex"
+line = 90
+occurrence = 1
+
+[[numbers.derive]]
+value = "18"
+expr = "tables.controlled.drop_exceptions.both"
+file = "VerifyLoop-V5.tex"
+line = 90
+occurrence = 1
+
+[[numbers.derive]]
+value = "2"
+expr = "tables.controlled.examples.S4.after[0][1]"
+file = "VerifyLoop-V5.tex"
+line = 102
+occurrence = 1
+
+[[numbers.allow]]
+value = "16"
+reason = "Encoding identifier UTF-16 for the JavaScript string indexing convention."
+file = "VerifyLoop-V5.tex"
+line = 102
+occurrence = 1
+
+[[numbers.allow]]
+value = "0065"
+reason = "U+0065 is the first code point of the C3 witness in tables.controlled.examples.C3.args[0][0]."
+file = "VerifyLoop-V5.tex"
+line = 105
+occurrence = 1
+
+[[numbers.allow]]
+value = "0301"
+reason = "U+0301 is the combining acute accent, the second code point of the C3 witness in tables.controlled.examples.C3.args[0][0]."
+file = "VerifyLoop-V5.tex"
+line = 105
+occurrence = 1
+
+[[numbers.derive]]
+value = "1.5"
+expr = "tables.controlled.examples.Q3.args[0][0].due"
+file = "VerifyLoop-V5.tex"
+line = 108
+occurrence = 1
+
+[[numbers.derive]]
+value = "1.5"
+expr = "tables.controlled.examples.Q3.args[1]"
+file = "VerifyLoop-V5.tex"
+line = 108
+occurrence = 2
+
+[[numbers.derive]]
+value = "1"
+expr = "tables.controlled.rounded_clock"
+file = "VerifyLoop-V5.tex"
+line = 108
+occurrence = 1
+
+[[numbers.derive]]
+value = "2"
+expr = "tables.controlled.examples.S3.expected[0][1]"
+file = "VerifyLoop-V5.tex"
+line = 108
+occurrence = 1
+
+[[numbers.derive]]
+value = "1"
+expr = "tables.controlled.examples.S3.after[0][1]"
+file = "VerifyLoop-V5.tex"
+line = 108
+occurrence = 2
+
+[[numbers.derive]]
+value = "9"
+expr = "tables.controlled.table2.existing.direct_pass"
+file = "VerifyLoop-V5.tex"
+line = 118
+occurrence = 1
+
+[[numbers.derive]]
+value = "9"
+expr = "tables.controlled.table2.existing.hook_pass"
+file = "VerifyLoop-V5.tex"
+line = 118
+occurrence = 2
+
+[[numbers.derive]]
+value = "3"
+expr = "tables.controlled.table2.existing.hook_block"
+file = "VerifyLoop-V5.tex"
+line = 118
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.controlled.table2.added.direct_pass"
+file = "VerifyLoop-V5.tex"
+line = 119
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.controlled.table2.added.hook_pass"
+file = "VerifyLoop-V5.tex"
+line = 119
+occurrence = 2
+
+[[numbers.derive]]
+value = "12"
+expr = "tables.controlled.table2.added.hook_block"
+file = "VerifyLoop-V5.tex"
+line = 119
+occurrence = 1
+
+[[numbers.derive]]
+value = "12"
+expr = "tables.controlled.table2.control.direct_pass"
+file = "VerifyLoop-V5.tex"
+line = 120
+occurrence = 1
+
+[[numbers.derive]]
+value = "12"
+expr = "tables.controlled.table2.control.hook_pass"
+file = "VerifyLoop-V5.tex"
+line = 120
+occurrence = 2
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.controlled.table2.control.hook_block"
+file = "VerifyLoop-V5.tex"
+line = 120
+occurrence = 1
+
+[[numbers.derive]]
+value = "36"
+expr = "tables.controlled.followup.agreement"
+file = "VerifyLoop-V5.tex"
+line = 126
+occurrence = 1
+[[numbers.derive]]
+value = "21"
+expr = "tables.historical.initial.selected"
+file = "VerifyLoop-V5.tex"
+line = 134
+occurrence = 1
+
+[[numbers.allow]]
+value = "1"
+reason = "Probability of the whole sample space in the complement rule for q."
+file = "VerifyLoop-V5.tex"
+line = 148
+occurrence = 1
+
+[[numbers.derive]]
+value = "21"
+expr = "tables.historical.initial.selected"
+file = "VerifyLoop-V5.tex"
+line = 159
+occurrence = 1
+
+[[numbers.derive]]
+value = "20"
+expr = "tables.historical.initial.anchored"
+file = "VerifyLoop-V5.tex"
+line = 159
+occurrence = 1
+
+[[numbers.derive]]
+value = "20"
+expr = "tables.historical.initial.retained"
+file = "VerifyLoop-V5.tex"
+line = 159
+occurrence = 2
+
+# Table 3, decamelize
+[[numbers.derive]]
+value = "3"
+expr = "tables.historical.project_rows[0].selected"
+file = "VerifyLoop-V5.tex"
+line = 166
+occurrence = 1
+
+[[numbers.derive]]
+value = "3"
+expr = "tables.historical.project_rows[0].anchored"
+file = "VerifyLoop-V5.tex"
+line = 166
+occurrence = 2
+
+[[numbers.derive]]
+value = "3"
+expr = "tables.historical.project_rows[0].eligible"
+file = "VerifyLoop-V5.tex"
+line = 166
+occurrence = 3
+
+[[numbers.derive]]
+value = "2"
+expr = "tables.historical.project_rows[0].positive"
+file = "VerifyLoop-V5.tex"
+line = 166
+occurrence = 1
+
+[[numbers.derive]]
+value = "2.95"
+expr = "tables.historical.project_rows[0].expected"
+file = "VerifyLoop-V5.tex"
+line = 166
+occurrence = 1
+
+# Table 3, camelcase
+[[numbers.derive]]
+value = "3"
+expr = "tables.historical.project_rows[1].selected"
+file = "VerifyLoop-V5.tex"
+line = 167
+occurrence = 1
+
+[[numbers.derive]]
+value = "2"
+expr = "tables.historical.project_rows[1].anchored"
+file = "VerifyLoop-V5.tex"
+line = 167
+occurrence = 1
+
+[[numbers.derive]]
+value = "2"
+expr = "tables.historical.project_rows[1].eligible"
+file = "VerifyLoop-V5.tex"
+line = 167
+occurrence = 2
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.project_rows[1].positive"
+file = "VerifyLoop-V5.tex"
+line = 167
+occurrence = 1
+
+[[numbers.derive]]
+value = "0.50"
+expr = "tables.historical.project_rows[1].expected"
+file = "VerifyLoop-V5.tex"
+line = 167
+occurrence = 1
+
+# Table 3, pretty-bytes
+[[numbers.derive]]
+value = "3"
+expr = "tables.historical.project_rows[2].selected"
+file = "VerifyLoop-V5.tex"
+line = 168
+occurrence = 1
+
+[[numbers.derive]]
+value = "3"
+expr = "tables.historical.project_rows[2].anchored"
+file = "VerifyLoop-V5.tex"
+line = 168
+occurrence = 2
+
+[[numbers.derive]]
+value = "2"
+expr = "tables.historical.project_rows[2].eligible"
+file = "VerifyLoop-V5.tex"
+line = 168
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.project_rows[2].positive"
+file = "VerifyLoop-V5.tex"
+line = 168
+occurrence = 1
+
+[[numbers.derive]]
+value = "1.14"
+expr = "tables.historical.project_rows[2].expected"
+file = "VerifyLoop-V5.tex"
+line = 168
+occurrence = 1
+
+# Table 3, normalize-url
+[[numbers.derive]]
+value = "3"
+expr = "tables.historical.project_rows[3].selected"
+file = "VerifyLoop-V5.tex"
+line = 169
+occurrence = 1
+
+[[numbers.derive]]
+value = "3"
+expr = "tables.historical.project_rows[3].anchored"
+file = "VerifyLoop-V5.tex"
+line = 169
+occurrence = 2
+
+[[numbers.derive]]
+value = "3"
+expr = "tables.historical.project_rows[3].eligible"
+file = "VerifyLoop-V5.tex"
+line = 169
+occurrence = 3
+
+[[numbers.derive]]
+value = "3"
+expr = "tables.historical.project_rows[3].positive"
+file = "VerifyLoop-V5.tex"
+line = 169
+occurrence = 4
+
+[[numbers.derive]]
+value = "3.00"
+expr = "tables.historical.project_rows[3].expected"
+file = "VerifyLoop-V5.tex"
+line = 169
+occurrence = 1
+
+# Table 3, inflection
+[[numbers.derive]]
+value = "5"
+expr = "tables.historical.project_rows[4].selected"
+file = "VerifyLoop-V5.tex"
+line = 170
+occurrence = 1
+
+[[numbers.derive]]
+value = "5"
+expr = "tables.historical.project_rows[4].anchored"
+file = "VerifyLoop-V5.tex"
+line = 170
+occurrence = 2
+
+[[numbers.derive]]
+value = "3"
+expr = "tables.historical.project_rows[4].eligible"
+file = "VerifyLoop-V5.tex"
+line = 170
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.project_rows[4].positive"
+file = "VerifyLoop-V5.tex"
+line = 170
+occurrence = 1
+
+[[numbers.derive]]
+value = "0.41"
+expr = "tables.historical.project_rows[4].expected"
+file = "VerifyLoop-V5.tex"
+line = 170
+occurrence = 1
+
+# Table 3, CPython (textwrap)
+[[numbers.derive]]
+value = "1"
+expr = "tables.historical.project_rows[5].selected"
+file = "VerifyLoop-V5.tex"
+line = 171
+occurrence = 1
+
+[[numbers.derive]]
+value = "1"
+expr = "tables.historical.project_rows[5].anchored"
+file = "VerifyLoop-V5.tex"
+line = 171
+occurrence = 2
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.project_rows[5].eligible"
+file = "VerifyLoop-V5.tex"
+line = 171
+occurrence = 1
+
+# Table 3, humanize
+[[numbers.derive]]
+value = "3"
+expr = "tables.historical.project_rows[6].selected"
+file = "VerifyLoop-V5.tex"
+line = 172
+occurrence = 1
+
+[[numbers.derive]]
+value = "3"
+expr = "tables.historical.project_rows[6].anchored"
+file = "VerifyLoop-V5.tex"
+line = 172
+occurrence = 2
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.project_rows[6].eligible"
+file = "VerifyLoop-V5.tex"
+line = 172
+occurrence = 1
+
+# Table 3, All projects
+[[numbers.derive]]
+value = "21"
+expr = "tables.historical.initial.selected"
+file = "VerifyLoop-V5.tex"
+line = 174
+occurrence = 1
+
+[[numbers.derive]]
+value = "20"
+expr = "tables.historical.initial.anchored"
+file = "VerifyLoop-V5.tex"
+line = 174
+occurrence = 1
+
+[[numbers.derive]]
+value = "13"
+expr = "tables.historical.initial.eligible"
+file = "VerifyLoop-V5.tex"
+line = 174
+occurrence = 1
+
+[[numbers.derive]]
+value = "5"
+expr = "tables.historical.initial.positive"
+file = "VerifyLoop-V5.tex"
+line = 174
+occurrence = 1
+
+[[numbers.derive]]
+value = "7.99"
+expr = "tables.historical.initial.expected"
+file = "VerifyLoop-V5.tex"
+line = 174
+occurrence = 1
+
+[[numbers.allow]]
+value = "9802"
+reason = "Literal port in the normalize-url test fixture at ef8df19, test.js lines 250 to 252."
+file = "VerifyLoop-V5.tex"
+line = 181
+occurrence = 1
+
+[[numbers.derive]]
+value = "310"
+expr = "tables.historical.appendix_c[10].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 181
+occurrence = 1
+
+[[numbers.derive]]
+value = "277"
+expr = "tables.historical.v4_initial[10].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 181
+occurrence = 1
+
+[[numbers.derive]]
+value = "9,385"
+expr = "tables.historical.rows_v4"
+file = "VerifyLoop-V5.tex"
+line = 187
+occurrence = 1
+
+[[numbers.derive]]
+value = "1,528"
+expr = "tables.historical.added_records"
+file = "VerifyLoop-V5.tex"
+line = 187
+occurrence = 1
+
+[[numbers.derive]]
+value = "42"
+expr = "tables.historical.initial.new_hits"
+file = "VerifyLoop-V5.tex"
+line = 187
+occurrence = 1
+
+[[numbers.derive]]
+value = "970"
+expr = "tables.historical.initial.new_calls"
+file = "VerifyLoop-V5.tex"
+line = 187
+occurrence = 1
+
+[[numbers.derive]]
+value = "44"
+expr = "tables.historical.appendix_c[8].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 190
+occurrence = 1
+
+[[numbers.derive]]
+value = "218"
+expr = "tables.historical.appendix_c[8].compatible"
+file = "VerifyLoop-V5.tex"
+line = 190
+occurrence = 1
+
+[[numbers.derive]]
+value = "0.938"
+expr = "tables.historical.appendix_c[8].q_rounded"
+file = "VerifyLoop-V5.tex"
+line = 190
+occurrence = 1
+
+[[numbers.derive]]
+value = "44"
+expr = "tables.historical.appendix_c[8].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 190
+occurrence = 2
+
+[[numbers.derive]]
+value = "16"
+expr = "tables.historical.table4.v5.eligible"
+file = "VerifyLoop-V5.tex"
+line = 197
+occurrence = 1
+
+[[numbers.derive]]
+value = "-5"
+expr = "tables.historical.duration_examples[0].number"
+file = "VerifyLoop-V5.tex"
+line = 200
+occurrence = 1
+
+[[numbers.allow]]
+value = "-5"
+reason = "Group 1 of the TeX-formatted value -5,400,000 milliseconds, split by TeX comma braces. The whole value is tables.historical.duration_examples[1].expected for ms at line 74."
+file = "VerifyLoop-V5.tex"
+line = 200
+occurrence = 2
+
+[[numbers.allow]]
+value = "400"
+reason = "Group 2 of the TeX-formatted value -5,400,000 milliseconds, split by TeX comma braces. The whole value is tables.historical.duration_examples[1].expected for ms at line 74."
+file = "VerifyLoop-V5.tex"
+line = 200
+occurrence = 1
+
+[[numbers.allow]]
+value = "000"
+reason = "Group 3 of the TeX-formatted value -5,400,000 milliseconds, split by TeX comma braces. The whole value is tables.historical.duration_examples[1].expected for ms at line 74."
+file = "VerifyLoop-V5.tex"
+line = 200
+occurrence = 1
+
+# Table 4, Fault types (24)
+[[numbers.derive]]
+value = "24"
+expr = "tables.controlled.table1.types"
+file = "VerifyLoop-V5.tex"
+line = 216
+occurrence = 1
+
+[[numbers.derive]]
+value = "20"
+expr = "tables.controlled.table1.both"
+file = "VerifyLoop-V5.tex"
+line = 216
+occurrence = 1
+
+[[numbers.derive]]
+value = "1"
+expr = "tables.controlled.table1.first_only"
+file = "VerifyLoop-V5.tex"
+line = 216
+occurrence = 1
+
+[[numbers.derive]]
+value = "1"
+expr = "tables.controlled.table1.second_only"
+file = "VerifyLoop-V5.tex"
+line = 216
+occurrence = 2
+
+[[numbers.derive]]
+value = "2"
+expr = "tables.controlled.table1.neither"
+file = "VerifyLoop-V5.tex"
+line = 216
+occurrence = 1
+
+# Table 4, V4, anchor required (15)
+[[numbers.derive]]
+value = "15"
+expr = "tables.historical.table4.v4.eligible"
+file = "VerifyLoop-V5.tex"
+line = 218
+occurrence = 1
+
+[[numbers.derive]]
+value = "4"
+expr = "tables.historical.table4.v4.overlap.both"
+file = "VerifyLoop-V5.tex"
+line = 218
+occurrence = 1
+
+[[numbers.derive]]
+value = "10"
+expr = "tables.historical.table4.v4.overlap.first_only"
+file = "VerifyLoop-V5.tex"
+line = 218
+occurrence = 1
+
+[[numbers.derive]]
+value = "1"
+expr = "tables.historical.table4.v4.overlap.second_only"
+file = "VerifyLoop-V5.tex"
+line = 218
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.table4.v4.overlap.neither"
+file = "VerifyLoop-V5.tex"
+line = 218
+occurrence = 1
+
+# Table 4, V4, later distinction (16)
+[[numbers.derive]]
+value = "16"
+expr = "tables.historical.table4.v4_later.eligible"
+file = "VerifyLoop-V5.tex"
+line = 219
+occurrence = 1
+
+[[numbers.derive]]
+value = "4"
+expr = "tables.historical.table4.v4_later.overlap.both"
+file = "VerifyLoop-V5.tex"
+line = 219
+occurrence = 1
+
+[[numbers.derive]]
+value = "10"
+expr = "tables.historical.table4.v4_later.overlap.first_only"
+file = "VerifyLoop-V5.tex"
+line = 219
+occurrence = 1
+
+[[numbers.derive]]
+value = "2"
+expr = "tables.historical.table4.v4_later.overlap.second_only"
+file = "VerifyLoop-V5.tex"
+line = 219
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.table4.v4_later.overlap.neither"
+file = "VerifyLoop-V5.tex"
+line = 219
+occurrence = 1
+
+# Table 4, V5, anchor required (16)
+[[numbers.derive]]
+value = "16"
+expr = "tables.historical.table4.v5.eligible"
+file = "VerifyLoop-V5.tex"
+line = 220
+occurrence = 1
+
+[[numbers.derive]]
+value = "5"
+expr = "tables.historical.table4.v5.overlap.both"
+file = "VerifyLoop-V5.tex"
+line = 220
+occurrence = 1
+
+[[numbers.derive]]
+value = "10"
+expr = "tables.historical.table4.v5.overlap.first_only"
+file = "VerifyLoop-V5.tex"
+line = 220
+occurrence = 1
+
+[[numbers.derive]]
+value = "1"
+expr = "tables.historical.table4.v5.overlap.second_only"
+file = "VerifyLoop-V5.tex"
+line = 220
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.table4.v5.overlap.neither"
+file = "VerifyLoop-V5.tex"
+line = 220
+occurrence = 1
+
+[[numbers.allow]]
+value = "32"
+reason = "Width of the JavaScript signed integer coercion used by the M4 transformation."
+file = "VerifyLoop-V5.tex"
+line = 254
+occurrence = 1
+
+[[numbers.allow]]
+value = "32"
+reason = "Width of the JavaScript signed integer coercion used by the B4 transformation."
+file = "VerifyLoop-V5.tex"
+line = 279
+occurrence = 1
+
+[[numbers.derive]]
+value = "24"
+expr = "tables.controlled.table1.types"
+file = "VerifyLoop-V5.tex"
+line = 281
+occurrence = 1
+
+[[numbers.derive]]
+value = "8"
+expr = "tables.controlled.table1.smoke"
+file = "VerifyLoop-V5.tex"
+line = 281
+occurrence = 1
+
+[[numbers.derive]]
+value = "20"
+expr = "tables.controlled.table1.acceptance"
+file = "VerifyLoop-V5.tex"
+line = 281
+occurrence = 1
+
+[[numbers.derive]]
+value = "21"
+expr = "tables.controlled.table1.project"
+file = "VerifyLoop-V5.tex"
+line = 281
+occurrence = 1
+
+[[numbers.derive]]
+value = "21"
+expr = "tables.controlled.table1.judge"
+file = "VerifyLoop-V5.tex"
+line = 281
+occurrence = 2
+
+[[numbers.allow]]
+value = "41"
+reason = "IEEE Transactions on Software Engineering volume for Barr et al."
+file = "VerifyLoop-V5.tex"
+line = 364
+occurrence = 1
+
+[[numbers.allow]]
+value = "5"
+reason = "IEEE Transactions on Software Engineering issue for Barr et al."
+file = "VerifyLoop-V5.tex"
+line = 364
+occurrence = 1
+
+[[numbers.allow]]
+value = "2015"
+reason = "Bibliographic year for the reference with citation key oracle."
+file = "VerifyLoop-V5.tex"
+line = 364
+occurrence = 1
+
+[[numbers.allow]]
+value = "2305.01210"
+reason = "arXiv identifier for the reference with citation key eval."
+file = "VerifyLoop-V5.tex"
+line = 365
+occurrence = 1
+
+[[numbers.allow]]
+value = "2023"
+reason = "Bibliographic year for the reference with citation key eval."
+file = "VerifyLoop-V5.tex"
+line = 365
+occurrence = 1
+
+[[numbers.allow]]
+value = "2410.06992"
+reason = "arXiv identifier for the reference with citation key plus."
+file = "VerifyLoop-V5.tex"
+line = 366
+occurrence = 1
+
+[[numbers.allow]]
+value = "2024"
+reason = "Bibliographic year for the reference with citation key plus."
+file = "VerifyLoop-V5.tex"
+line = 366
+occurrence = 1
+
+[[numbers.allow]]
+value = "2503.15223"
+reason = "arXiv identifier for the reference with citation key wang."
+file = "VerifyLoop-V5.tex"
+line = 367
+occurrence = 1
+
+[[numbers.allow]]
+value = "2025"
+reason = "Bibliographic year for the reference with citation key wang."
+file = "VerifyLoop-V5.tex"
+line = 367
+occurrence = 1
+
+[[numbers.allow]]
+value = "2604.01518"
+reason = "arXiv identifier for the reference with citation key li."
+file = "VerifyLoop-V5.tex"
+line = 368
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "Bibliographic year for the reference with citation key li."
+file = "VerifyLoop-V5.tex"
+line = 368
+occurrence = 1
+
+[[numbers.allow]]
+value = "2014"
+reason = "Bibliographic year for the reference with citation key just."
+file = "VerifyLoop-V5.tex"
+line = 369
+occurrence = 1
+
+[[numbers.allow]]
+value = "01"
+reason = "Identifier of the cited VerifyLoop study."
+file = "VerifyLoop-V5.tex"
+line = 370
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "Bibliographic year for the reference with citation key repo."
+file = "VerifyLoop-V5.tex"
+line = 370
+occurrence = 1
+
+[[numbers.allow]]
+value = "2025"
+reason = "Bibliographic year for the reference with citation key rafi."
+file = "VerifyLoop-V5.tex"
+line = 371
+occurrence = 1
+
+[[numbers.allow]]
+value = "4886646"
+reason = "Abbreviated Git identifier of the decamelize snapshot."
+file = "VerifyLoop-V5.tex"
+line = 296
+occurrence = 1
+
+[[numbers.allow]]
+value = "3284282"
+reason = "Abbreviated Git identifier of the camelcase snapshot."
+file = "VerifyLoop-V5.tex"
+line = 297
+occurrence = 1
+
+[[numbers.allow]]
+value = "5630770"
+reason = "Abbreviated Git identifier of the normalize-url fix."
+file = "VerifyLoop-V5.tex"
+line = 299
+occurrence = 1
+
+[[numbers.allow]]
+value = "9060778"
+reason = "Abbreviated Git identifier of the inflection fix."
+file = "VerifyLoop-V5.tex"
+line = 300
+occurrence = 1
+
+[[numbers.derive]]
+value = "24"
+expr = "tables.historical.extractor_tests"
+file = "VerifyLoop-V5.tex"
+line = 312
+occurrence = 1
+
+# vercel/ms, revision f0bc0a2
+[[numbers.derive]]
+value = "3"
+expr = "tables.historical.appendix_b[0].anchors"
+file = "VerifyLoop-V5.tex"
+line = 321
+occurrence = 1
+
+[[numbers.derive]]
+value = "35"
+expr = "tables.historical.appendix_b[0].compatible"
+file = "VerifyLoop-V5.tex"
+line = 321
+occurrence = 1
+
+[[numbers.derive]]
+value = "6"
+expr = "tables.historical.appendix_b[0].hits"
+file = "VerifyLoop-V5.tex"
+line = 321
+occurrence = 1
+
+[[numbers.derive]]
+value = "8"
+expr = "tables.historical.appendix_b[0].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 321
+occurrence = 1
+
+[[numbers.derive]]
+value = "6"
+expr = "tables.historical.appendix_b[0].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 321
+occurrence = 2
+
+# simov/slugify, revision f7a91b6
+[[numbers.derive]]
+value = "1"
+expr = "tables.historical.appendix_b[1].anchors"
+file = "VerifyLoop-V5.tex"
+line = 322
+occurrence = 1
+
+[[numbers.derive]]
+value = "16"
+expr = "tables.historical.appendix_b[1].compatible"
+file = "VerifyLoop-V5.tex"
+line = 322
+occurrence = 1
+
+[[numbers.derive]]
+value = "1"
+expr = "tables.historical.appendix_b[1].hits"
+file = "VerifyLoop-V5.tex"
+line = 322
+occurrence = 2
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_b[1].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 322
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_b[1].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 322
+occurrence = 2
+
+# epoberezkin/fast-deep-equal, revision 787ba53
+[[numbers.derive]]
+value = "1"
+expr = "tables.historical.appendix_b[2].anchors"
+file = "VerifyLoop-V5.tex"
+line = 323
+occurrence = 1
+
+[[numbers.derive]]
+value = "36"
+expr = "tables.historical.appendix_b[2].compatible"
+file = "VerifyLoop-V5.tex"
+line = 323
+occurrence = 1
+
+[[numbers.derive]]
+value = "1"
+expr = "tables.historical.appendix_b[2].hits"
+file = "VerifyLoop-V5.tex"
+line = 323
+occurrence = 2
+
+[[numbers.derive]]
+value = "1"
+expr = "tables.historical.appendix_b[2].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 323
+occurrence = 3
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_b[2].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 323
+occurrence = 1
+
+# juliangruber/balanced-match, revision a508f2c
+[[numbers.derive]]
+value = "1"
+expr = "tables.historical.appendix_b[3].anchors"
+file = "VerifyLoop-V5.tex"
+line = 324
+occurrence = 1
+
+[[numbers.derive]]
+value = "17"
+expr = "tables.historical.appendix_b[3].compatible"
+file = "VerifyLoop-V5.tex"
+line = 324
+occurrence = 1
+
+[[numbers.derive]]
+value = "1"
+expr = "tables.historical.appendix_b[3].hits"
+file = "VerifyLoop-V5.tex"
+line = 324
+occurrence = 2
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_b[3].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 324
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_b[3].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 324
+occurrence = 2
+
+# mathiasbynens/punycode.js, revision 92f8796
+[[numbers.derive]]
+value = "1"
+expr = "tables.historical.appendix_b[4].anchors"
+file = "VerifyLoop-V5.tex"
+line = 325
+occurrence = 1
+
+[[numbers.derive]]
+value = "18"
+expr = "tables.historical.appendix_b[4].compatible"
+file = "VerifyLoop-V5.tex"
+line = 325
+occurrence = 1
+
+[[numbers.derive]]
+value = "1"
+expr = "tables.historical.appendix_b[4].hits"
+file = "VerifyLoop-V5.tex"
+line = 325
+occurrence = 2
+
+[[numbers.derive]]
+value = "4"
+expr = "tables.historical.appendix_b[4].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 325
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_b[4].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 325
+occurrence = 1
+
+# decamelize, revision 5fb69c0
+[[numbers.derive]]
+value = "16"
+expr = "tables.historical.appendix_c[0].anchors"
+file = "VerifyLoop-V5.tex"
+line = 338
+occurrence = 1
+
+[[numbers.derive]]
+value = "129"
+expr = "tables.historical.appendix_c[0].compatible"
+file = "VerifyLoop-V5.tex"
+line = 338
+occurrence = 1
+
+[[numbers.derive]]
+value = "24"
+expr = "tables.historical.appendix_c[0].hits"
+file = "VerifyLoop-V5.tex"
+line = 338
+occurrence = 1
+
+[[numbers.derive]]
+value = "43"
+expr = "tables.historical.appendix_c[0].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 338
+occurrence = 1
+
+[[numbers.derive]]
+value = "8"
+expr = "tables.historical.appendix_c[0].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 338
+occurrence = 1
+
+[[numbers.derive]]
+value = "6"
+expr = "tables.historical.appendix_c[0].strict_hits"
+file = "VerifyLoop-V5.tex"
+line = 338
+occurrence = 1
+
+# decamelize, revision 0eb37b4
+[[numbers.derive]]
+value = "12"
+expr = "tables.historical.appendix_c[1].anchors"
+file = "VerifyLoop-V5.tex"
+line = 339
+occurrence = 1
+
+[[numbers.derive]]
+value = "105"
+expr = "tables.historical.appendix_c[1].compatible"
+file = "VerifyLoop-V5.tex"
+line = 339
+occurrence = 1
+
+[[numbers.derive]]
+value = "15"
+expr = "tables.historical.appendix_c[1].hits"
+file = "VerifyLoop-V5.tex"
+line = 339
+occurrence = 1
+
+[[numbers.derive]]
+value = "56"
+expr = "tables.historical.appendix_c[1].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 339
+occurrence = 1
+
+[[numbers.derive]]
+value = "3"
+expr = "tables.historical.appendix_c[1].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 339
+occurrence = 1
+
+[[numbers.derive]]
+value = "3"
+expr = "tables.historical.appendix_c[1].strict_hits"
+file = "VerifyLoop-V5.tex"
+line = 339
+occurrence = 2
+
+# decamelize, revision d8f982a
+[[numbers.derive]]
+value = "3"
+expr = "tables.historical.appendix_c[2].anchors"
+file = "VerifyLoop-V5.tex"
+line = 340
+occurrence = 1
+
+[[numbers.derive]]
+value = "91"
+expr = "tables.historical.appendix_c[2].compatible"
+file = "VerifyLoop-V5.tex"
+line = 340
+occurrence = 1
+
+[[numbers.derive]]
+value = "3"
+expr = "tables.historical.appendix_c[2].hits"
+file = "VerifyLoop-V5.tex"
+line = 340
+occurrence = 2
+
+[[numbers.derive]]
+value = "56"
+expr = "tables.historical.appendix_c[2].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 340
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[2].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 340
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[2].strict_hits"
+file = "VerifyLoop-V5.tex"
+line = 340
+occurrence = 2
+
+# camelcase, revision 3433c29
+[[numbers.derive]]
+value = "2"
+expr = "tables.historical.appendix_c[3].anchors"
+file = "VerifyLoop-V5.tex"
+line = 341
+occurrence = 1
+
+[[numbers.derive]]
+value = "351"
+expr = "tables.historical.appendix_c[3].compatible"
+file = "VerifyLoop-V5.tex"
+line = 341
+occurrence = 1
+
+[[numbers.derive]]
+value = "2"
+expr = "tables.historical.appendix_c[3].hits"
+file = "VerifyLoop-V5.tex"
+line = 341
+occurrence = 2
+
+[[numbers.derive]]
+value = "35"
+expr = "tables.historical.appendix_c[3].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 341
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[3].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 341
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[3].strict_hits"
+file = "VerifyLoop-V5.tex"
+line = 341
+occurrence = 2
+
+# camelcase, revision 97e8e40
+[[numbers.derive]]
+value = "5"
+expr = "tables.historical.appendix_c[4].anchors"
+file = "VerifyLoop-V5.tex"
+line = 342
+occurrence = 1
+
+[[numbers.derive]]
+value = "356"
+expr = "tables.historical.appendix_c[4].compatible"
+file = "VerifyLoop-V5.tex"
+line = 342
+occurrence = 1
+
+[[numbers.derive]]
+value = "5"
+expr = "tables.historical.appendix_c[4].hits"
+file = "VerifyLoop-V5.tex"
+line = 342
+occurrence = 2
+
+[[numbers.derive]]
+value = "25"
+expr = "tables.historical.appendix_c[4].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 342
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[4].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 342
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[4].strict_hits"
+file = "VerifyLoop-V5.tex"
+line = 342
+occurrence = 2
+
+# camelcase, revision 92d7f63
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[5].anchors"
+file = "VerifyLoop-V5.tex"
+line = 343
+occurrence = 1
+
+[[numbers.derive]]
+value = "349"
+expr = "tables.historical.appendix_c[5].compatible"
+file = "VerifyLoop-V5.tex"
+line = 343
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[5].hits"
+file = "VerifyLoop-V5.tex"
+line = 343
+occurrence = 2
+
+[[numbers.derive]]
+value = "39"
+expr = "tables.historical.appendix_c[5].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 343
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[5].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 343
+occurrence = 3
+
+# pretty-bytes, revision 4e800a3
+[[numbers.derive]]
+value = "30"
+expr = "tables.historical.appendix_c[6].anchors"
+file = "VerifyLoop-V5.tex"
+line = 344
+occurrence = 1
+
+[[numbers.derive]]
+value = "249"
+expr = "tables.historical.appendix_c[6].compatible"
+file = "VerifyLoop-V5.tex"
+line = 344
+occurrence = 1
+
+[[numbers.derive]]
+value = "30"
+expr = "tables.historical.appendix_c[6].hits"
+file = "VerifyLoop-V5.tex"
+line = 344
+occurrence = 2
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[6].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 344
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[6].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 344
+occurrence = 2
+
+# pretty-bytes, revision 5cb9c95
+[[numbers.derive]]
+value = "1"
+expr = "tables.historical.appendix_c[7].anchors"
+file = "VerifyLoop-V5.tex"
+line = 345
+occurrence = 1
+
+[[numbers.derive]]
+value = "219"
+expr = "tables.historical.appendix_c[7].compatible"
+file = "VerifyLoop-V5.tex"
+line = 345
+occurrence = 1
+
+[[numbers.derive]]
+value = "1"
+expr = "tables.historical.appendix_c[7].hits"
+file = "VerifyLoop-V5.tex"
+line = 345
+occurrence = 2
+
+[[numbers.derive]]
+value = "44"
+expr = "tables.historical.appendix_c[7].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 345
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[7].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 345
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[7].strict_hits"
+file = "VerifyLoop-V5.tex"
+line = 345
+occurrence = 2
+
+# pretty-bytes, revision 059c979
+[[numbers.derive]]
+value = "12"
+expr = "tables.historical.appendix_c[8].anchors"
+file = "VerifyLoop-V5.tex"
+line = 346
+occurrence = 1
+
+[[numbers.derive]]
+value = "218"
+expr = "tables.historical.appendix_c[8].compatible"
+file = "VerifyLoop-V5.tex"
+line = 346
+occurrence = 1
+
+[[numbers.derive]]
+value = "12"
+expr = "tables.historical.appendix_c[8].hits"
+file = "VerifyLoop-V5.tex"
+line = 346
+occurrence = 2
+
+[[numbers.derive]]
+value = "44"
+expr = "tables.historical.appendix_c[8].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 346
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[8].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 346
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[8].strict_hits"
+file = "VerifyLoop-V5.tex"
+line = 346
+occurrence = 2
+
+# normalize-url, revision 65f62ef
+[[numbers.derive]]
+value = "259"
+expr = "tables.historical.appendix_c[9].anchors"
+file = "VerifyLoop-V5.tex"
+line = 347
+occurrence = 1
+
+[[numbers.derive]]
+value = "925"
+expr = "tables.historical.appendix_c[9].compatible"
+file = "VerifyLoop-V5.tex"
+line = 347
+occurrence = 1
+
+[[numbers.derive]]
+value = "264"
+expr = "tables.historical.appendix_c[9].hits"
+file = "VerifyLoop-V5.tex"
+line = 347
+occurrence = 1
+
+[[numbers.derive]]
+value = "33"
+expr = "tables.historical.appendix_c[9].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 347
+occurrence = 1
+
+[[numbers.derive]]
+value = "8"
+expr = "tables.historical.appendix_c[9].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 347
+occurrence = 1
+
+[[numbers.derive]]
+value = "8"
+expr = "tables.historical.appendix_c[9].strict_hits"
+file = "VerifyLoop-V5.tex"
+line = 347
+occurrence = 2
+
+# normalize-url, revision ef8df19
+[[numbers.derive]]
+value = "3"
+expr = "tables.historical.appendix_c[10].anchors"
+file = "VerifyLoop-V5.tex"
+line = 348
+occurrence = 1
+
+[[numbers.derive]]
+value = "662"
+expr = "tables.historical.appendix_c[10].compatible"
+file = "VerifyLoop-V5.tex"
+line = 348
+occurrence = 1
+
+[[numbers.derive]]
+value = "11"
+expr = "tables.historical.appendix_c[10].hits"
+file = "VerifyLoop-V5.tex"
+line = 348
+occurrence = 1
+
+[[numbers.derive]]
+value = "310"
+expr = "tables.historical.appendix_c[10].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 348
+occurrence = 1
+
+[[numbers.derive]]
+value = "8"
+expr = "tables.historical.appendix_c[10].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 348
+occurrence = 1
+
+[[numbers.derive]]
+value = "7"
+expr = "tables.historical.appendix_c[10].strict_hits"
+file = "VerifyLoop-V5.tex"
+line = 348
+occurrence = 1
+
+[[numbers.allow]]
+value = "5630770"
+reason = "Abbreviated Git identifier of the normalize-url fix."
+file = "VerifyLoop-V5.tex"
+line = 349
+occurrence = 1
+
+# normalize-url, revision 5630770
+[[numbers.derive]]
+value = "17"
+expr = "tables.historical.appendix_c[11].anchors"
+file = "VerifyLoop-V5.tex"
+line = 349
+occurrence = 1
+
+[[numbers.derive]]
+value = "619"
+expr = "tables.historical.appendix_c[11].compatible"
+file = "VerifyLoop-V5.tex"
+line = 349
+occurrence = 1
+
+[[numbers.derive]]
+value = "32"
+expr = "tables.historical.appendix_c[11].hits"
+file = "VerifyLoop-V5.tex"
+line = 349
+occurrence = 1
+
+[[numbers.derive]]
+value = "315"
+expr = "tables.historical.appendix_c[11].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 349
+occurrence = 1
+
+[[numbers.derive]]
+value = "15"
+expr = "tables.historical.appendix_c[11].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 349
+occurrence = 1
+
+[[numbers.derive]]
+value = "15"
+expr = "tables.historical.appendix_c[11].strict_hits"
+file = "VerifyLoop-V5.tex"
+line = 349
+occurrence = 2
+
+# inflection, revision 9326e91
+[[numbers.derive]]
+value = "8"
+expr = "tables.historical.appendix_c[12].anchors"
+file = "VerifyLoop-V5.tex"
+line = 350
+occurrence = 1
+
+[[numbers.derive]]
+value = "256"
+expr = "tables.historical.appendix_c[12].compatible"
+file = "VerifyLoop-V5.tex"
+line = 350
+occurrence = 1
+
+[[numbers.derive]]
+value = "8"
+expr = "tables.historical.appendix_c[12].hits"
+file = "VerifyLoop-V5.tex"
+line = 350
+occurrence = 2
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[12].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 350
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[12].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 350
+occurrence = 2
+
+[[numbers.allow]]
+value = "9060778"
+reason = "Abbreviated Git identifier of the inflection fix."
+file = "VerifyLoop-V5.tex"
+line = 351
+occurrence = 1
+
+# inflection, revision 9060778
+[[numbers.derive]]
+value = "6"
+expr = "tables.historical.appendix_c[13].anchors"
+file = "VerifyLoop-V5.tex"
+line = 351
+occurrence = 1
+
+[[numbers.derive]]
+value = "248"
+expr = "tables.historical.appendix_c[13].compatible"
+file = "VerifyLoop-V5.tex"
+line = 351
+occurrence = 1
+
+[[numbers.derive]]
+value = "6"
+expr = "tables.historical.appendix_c[13].hits"
+file = "VerifyLoop-V5.tex"
+line = 351
+occurrence = 2
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[13].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 351
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[13].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 351
+occurrence = 2
+
+# inflection, revision f1db1b3
+[[numbers.derive]]
+value = "2"
+expr = "tables.historical.appendix_c[14].anchors"
+file = "VerifyLoop-V5.tex"
+line = 352
+occurrence = 1
+
+[[numbers.derive]]
+value = "242"
+expr = "tables.historical.appendix_c[14].compatible"
+file = "VerifyLoop-V5.tex"
+line = 352
+occurrence = 1
+
+[[numbers.derive]]
+value = "2"
+expr = "tables.historical.appendix_c[14].hits"
+file = "VerifyLoop-V5.tex"
+line = 352
+occurrence = 2
+
+[[numbers.derive]]
+value = "2"
+expr = "tables.historical.appendix_c[14].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 352
+occurrence = 3
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[14].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 352
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[14].strict_hits"
+file = "VerifyLoop-V5.tex"
+line = 352
+occurrence = 2
+
+# inflection, revision 94078c8
+[[numbers.derive]]
+value = "2"
+expr = "tables.historical.appendix_c[15].anchors"
+file = "VerifyLoop-V5.tex"
+line = 353
+occurrence = 1
+
+[[numbers.derive]]
+value = "240"
+expr = "tables.historical.appendix_c[15].compatible"
+file = "VerifyLoop-V5.tex"
+line = 353
+occurrence = 1
+
+[[numbers.derive]]
+value = "2"
+expr = "tables.historical.appendix_c[15].hits"
+file = "VerifyLoop-V5.tex"
+line = 353
+occurrence = 2
+
+[[numbers.derive]]
+value = "2"
+expr = "tables.historical.appendix_c[15].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 353
+occurrence = 3
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[15].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 353
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[15].strict_hits"
+file = "VerifyLoop-V5.tex"
+line = 353
+occurrence = 2
+
+# inflection, revision 7b35f65
+[[numbers.derive]]
+value = "21"
+expr = "tables.historical.appendix_c[16].anchors"
+file = "VerifyLoop-V5.tex"
+line = 354
+occurrence = 1
+
+[[numbers.derive]]
+value = "237"
+expr = "tables.historical.appendix_c[16].compatible"
+file = "VerifyLoop-V5.tex"
+line = 354
+occurrence = 1
+
+[[numbers.derive]]
+value = "21"
+expr = "tables.historical.appendix_c[16].hits"
+file = "VerifyLoop-V5.tex"
+line = 354
+occurrence = 2
+
+[[numbers.derive]]
+value = "5"
+expr = "tables.historical.appendix_c[16].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 354
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[16].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 354
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[16].strict_hits"
+file = "VerifyLoop-V5.tex"
+line = 354
+occurrence = 2
+
+# cpython, revision 1c598e0
+[[numbers.derive]]
+value = "2"
+expr = "tables.historical.appendix_c[17].anchors"
+file = "VerifyLoop-V5.tex"
+line = 355
+occurrence = 1
+
+[[numbers.derive]]
+value = "93"
+expr = "tables.historical.appendix_c[17].compatible"
+file = "VerifyLoop-V5.tex"
+line = 355
+occurrence = 1
+
+[[numbers.derive]]
+value = "2"
+expr = "tables.historical.appendix_c[17].hits"
+file = "VerifyLoop-V5.tex"
+line = 355
+occurrence = 2
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[17].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 355
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[17].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 355
+occurrence = 2
+
+# humanize, revision 984526c
+[[numbers.derive]]
+value = "2"
+expr = "tables.historical.appendix_c[18].anchors"
+file = "VerifyLoop-V5.tex"
+line = 356
+occurrence = 1
+
+[[numbers.derive]]
+value = "33"
+expr = "tables.historical.appendix_c[18].compatible"
+file = "VerifyLoop-V5.tex"
+line = 356
+occurrence = 1
+
+[[numbers.derive]]
+value = "2"
+expr = "tables.historical.appendix_c[18].hits"
+file = "VerifyLoop-V5.tex"
+line = 356
+occurrence = 2
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[18].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 356
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[18].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 356
+occurrence = 2
+
+# humanize, revision 33005e5
+[[numbers.derive]]
+value = "4"
+expr = "tables.historical.appendix_c[19].anchors"
+file = "VerifyLoop-V5.tex"
+line = 357
+occurrence = 1
+
+[[numbers.derive]]
+value = "29"
+expr = "tables.historical.appendix_c[19].compatible"
+file = "VerifyLoop-V5.tex"
+line = 357
+occurrence = 1
+
+[[numbers.derive]]
+value = "4"
+expr = "tables.historical.appendix_c[19].hits"
+file = "VerifyLoop-V5.tex"
+line = 357
+occurrence = 2
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[19].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 357
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[19].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 357
+occurrence = 2
+
+# humanize, revision 03863fe
+[[numbers.derive]]
+value = "1"
+expr = "tables.historical.appendix_c[20].anchors"
+file = "VerifyLoop-V5.tex"
+line = 358
+occurrence = 1
+
+[[numbers.derive]]
+value = "25"
+expr = "tables.historical.appendix_c[20].compatible"
+file = "VerifyLoop-V5.tex"
+line = 358
+occurrence = 1
+
+[[numbers.derive]]
+value = "1"
+expr = "tables.historical.appendix_c[20].hits"
+file = "VerifyLoop-V5.tex"
+line = 358
+occurrence = 2
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[20].new_calls"
+file = "VerifyLoop-V5.tex"
+line = 358
+occurrence = 1
+
+[[numbers.derive]]
+value = "0"
+expr = "tables.historical.appendix_c[20].new_hits"
+file = "VerifyLoop-V5.tex"
+line = 358
+occurrence = 2
+

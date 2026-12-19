@@ -1,0 +1,1951 @@
+{
+ "controlled": {
+  "appendix_a": {
+   "B1": {
+    "acceptance": false,
+    "judge": false,
+    "project": false,
+    "smoke": false,
+    "task": "merge"
+   },
+   "B2": {
+    "acceptance": false,
+    "judge": false,
+    "project": false,
+    "smoke": true,
+    "task": "merge"
+   },
+   "B3": {
+    "acceptance": false,
+    "judge": false,
+    "project": false,
+    "smoke": false,
+    "task": "merge"
+   },
+   "B4": {
+    "acceptance": false,
+    "judge": false,
+    "project": false,
+    "smoke": true,
+    "task": "merge"
+   },
+   "C1": {
+    "acceptance": false,
+    "judge": false,
+    "project": false,
+    "smoke": true,
+    "task": "csv"
+   },
+   "C2": {
+    "acceptance": false,
+    "judge": false,
+    "project": false,
+    "smoke": true,
+    "task": "csv"
+   },
+   "C3": {
+    "acceptance": true,
+    "judge": true,
+    "project": true,
+    "smoke": true,
+    "task": "csv"
+   },
+   "C4": {
+    "acceptance": false,
+    "judge": false,
+    "project": false,
+    "smoke": true,
+    "task": "csv"
+   },
+   "D1": {
+    "acceptance": false,
+    "judge": false,
+    "project": false,
+    "smoke": false,
+    "task": "calendar"
+   },
+   "D2": {
+    "acceptance": false,
+    "judge": false,
+    "project": false,
+    "smoke": true,
+    "task": "calendar"
+   },
+   "D3": {
+    "acceptance": false,
+    "judge": false,
+    "project": false,
+    "smoke": true,
+    "task": "calendar"
+   },
+   "D4": {
+    "acceptance": false,
+    "judge": false,
+    "project": false,
+    "smoke": true,
+    "task": "calendar"
+   },
+   "M1": {
+    "acceptance": false,
+    "judge": false,
+    "project": false,
+    "smoke": false,
+    "task": "money"
+   },
+   "M2": {
+    "acceptance": false,
+    "judge": false,
+    "project": false,
+    "smoke": false,
+    "task": "money"
+   },
+   "M3": {
+    "acceptance": false,
+    "judge": false,
+    "project": false,
+    "smoke": true,
+    "task": "money"
+   },
+   "M4": {
+    "acceptance": false,
+    "judge": false,
+    "project": false,
+    "smoke": true,
+    "task": "money"
+   },
+   "Q1": {
+    "acceptance": false,
+    "judge": false,
+    "project": false,
+    "smoke": false,
+    "task": "queue"
+   },
+   "Q2": {
+    "acceptance": true,
+    "judge": false,
+    "project": false,
+    "smoke": false,
+    "task": "queue"
+   },
+   "Q3": {
+    "acceptance": true,
+    "judge": false,
+    "project": true,
+    "smoke": true,
+    "task": "queue"
+   },
+   "Q4": {
+    "acceptance": false,
+    "judge": false,
+    "project": false,
+    "smoke": true,
+    "task": "queue"
+   },
+   "S1": {
+    "acceptance": false,
+    "judge": false,
+    "project": false,
+    "smoke": false,
+    "task": "search"
+   },
+   "S2": {
+    "acceptance": false,
+    "judge": false,
+    "project": false,
+    "smoke": true,
+    "task": "search"
+   },
+   "S3": {
+    "acceptance": false,
+    "judge": true,
+    "project": false,
+    "smoke": true,
+    "task": "search"
+   },
+   "S4": {
+    "acceptance": true,
+    "judge": true,
+    "project": true,
+    "smoke": true,
+    "task": "search"
+   }
+  },
+  "applications": 72,
+  "changed_decisions": 9,
+  "drop_exceptions": {
+   "acceptance": 18,
+   "agreement": 20,
+   "both": 18,
+   "expected_if_independent": 0.4090909090909091,
+   "first_only": 1,
+   "judge": 19,
+   "judge_misses": 3,
+   "neither": 2,
+   "project": 19,
+   "project_misses": 3,
+   "project_pct": 86.4,
+   "second_only": 1,
+   "smoke": 7,
+   "types": 22,
+   "union": 20,
+   "union_pct": 90.9
+  },
+  "examples": {
+   "C3": {
+    "after": [
+     [
+      "\u00e9"
+     ]
+    ],
+    "args": [
+     [
+      "e\u0301"
+     ]
+    ],
+    "expected": [
+     [
+      "e\u0301"
+     ]
+    ]
+   },
+   "Q3": {
+    "after": [],
+    "args": [
+     [
+      {
+       "due": 1.5,
+       "id": "a",
+       "op": "put",
+       "payload": "a",
+       "priority": 1
+      }
+     ],
+     1.5,
+     1
+    ],
+    "expected": [
+     {
+      "due": 1.5,
+      "id": "a",
+      "op": "put",
+      "payload": "a",
+      "priority": 1
+     }
+    ]
+   },
+   "S3": {
+    "after": [
+     [
+      0,
+      1
+     ]
+    ],
+    "args": [
+     " a",
+     "a"
+    ],
+    "expected": [
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "S4": {
+    "after": [
+     [
+      0,
+      2
+     ]
+    ],
+    "args": [
+     "\u00df",
+     "ss"
+    ],
+    "expected": []
+   }
+  },
+  "followup": {
+   "agreement": 36,
+   "direct_pass": 21,
+   "hook_block": 15,
+   "hook_pass": 21,
+   "trials": 36
+  },
+  "implementations": 3,
+  "omit_task": {
+   "calendar": {
+    "acceptance": 16,
+    "agreement": 18,
+    "both": 16,
+    "expected_if_independent": 0.45,
+    "first_only": 1,
+    "judge": 17,
+    "judge_misses": 3,
+    "neither": 2,
+    "project": 17,
+    "project_misses": 3,
+    "project_pct": 85.0,
+    "second_only": 1,
+    "smoke": 7,
+    "types": 20,
+    "union": 18,
+    "union_pct": 90.0
+   },
+   "csv": {
+    "acceptance": 17,
+    "agreement": 18,
+    "both": 17,
+    "expected_if_independent": 0.2,
+    "first_only": 1,
+    "judge": 18,
+    "judge_misses": 2,
+    "neither": 1,
+    "project": 18,
+    "project_misses": 2,
+    "project_pct": 90.0,
+    "second_only": 1,
+    "smoke": 8,
+    "types": 20,
+    "union": 19,
+    "union_pct": 95.0
+   },
+   "merge": {
+    "acceptance": 16,
+    "agreement": 18,
+    "both": 16,
+    "expected_if_independent": 0.45,
+    "first_only": 1,
+    "judge": 17,
+    "judge_misses": 3,
+    "neither": 2,
+    "project": 17,
+    "project_misses": 3,
+    "project_pct": 85.0,
+    "second_only": 1,
+    "smoke": 6,
+    "types": 20,
+    "union": 18,
+    "union_pct": 90.0
+   },
+   "money": {
+    "acceptance": 16,
+    "agreement": 18,
+    "both": 16,
+    "expected_if_independent": 0.45,
+    "first_only": 1,
+    "judge": 17,
+    "judge_misses": 3,
+    "neither": 2,
+    "project": 17,
+    "project_misses": 3,
+    "project_pct": 85.0,
+    "second_only": 1,
+    "smoke": 6,
+    "types": 20,
+    "union": 18,
+    "union_pct": 90.0
+   },
+   "queue": {
+    "acceptance": 18,
+    "agreement": 19,
+    "both": 17,
+    "expected_if_independent": 0.3,
+    "first_only": 1,
+    "judge": 17,
+    "judge_misses": 3,
+    "neither": 2,
+    "project": 18,
+    "project_misses": 2,
+    "project_pct": 90.0,
+    "second_only": 0,
+    "smoke": 6,
+    "types": 20,
+    "union": 18,
+    "union_pct": 90.0
+   },
+   "search": {
+    "acceptance": 17,
+    "agreement": 19,
+    "both": 18,
+    "expected_if_independent": 0.1,
+    "first_only": 0,
+    "judge": 19,
+    "judge_misses": 1,
+    "neither": 1,
+    "project": 18,
+    "project_misses": 2,
+    "project_pct": 90.0,
+    "second_only": 1,
+    "smoke": 7,
+    "types": 20,
+    "union": 19,
+    "union_pct": 95.0
+   }
+  },
+  "original": 18,
+  "replay": {
+   "agreement": 54,
+   "direct_pass": 36,
+   "hook_block": 18,
+   "hook_pass": 36,
+   "trials": 54
+  },
+  "rounded_clock": 1,
+  "seeded": 36,
+  "table1": {
+   "acceptance": 20,
+   "agreement": 22,
+   "both": 20,
+   "expected_if_independent": 0.375,
+   "first_only": 1,
+   "judge": 21,
+   "judge_misses": 3,
+   "neither": 2,
+   "project": 21,
+   "project_misses": 3,
+   "project_pct": 87.5,
+   "second_only": 1,
+   "smoke": 8,
+   "types": 24,
+   "union": 22,
+   "union_pct": 91.7
+  },
+  "table2": {
+   "added": {
+    "agreement": 12,
+    "direct_pass": 0,
+    "hook_block": 12,
+    "hook_pass": 0,
+    "trials": 12
+   },
+   "control": {
+    "agreement": 12,
+    "direct_pass": 12,
+    "hook_block": 0,
+    "hook_pass": 12,
+    "trials": 12
+   },
+   "existing": {
+    "agreement": 12,
+    "direct_pass": 9,
+    "hook_block": 3,
+    "hook_pass": 9,
+    "trials": 12
+   }
+  },
+  "tasks": 6,
+  "types_by_task": {
+   "calendar": 4,
+   "csv": 4,
+   "merge": 4,
+   "money": 4,
+   "queue": 4,
+   "search": 4
+  },
+  "unique_controls": 9
+ },
+ "historical": {
+  "added_records": 1528,
+  "appendix_b": [
+   {
+    "anchors": 3,
+    "compatible": 35,
+    "hits": 6,
+    "new_calls": 8,
+    "new_hits": 6,
+    "output_hits": 6,
+    "q": 0.8176335050149092,
+    "q_rounded": 0.818,
+    "repo": "vercel/ms",
+    "retained_anchors": 0,
+    "seen_hits": 0,
+    "sha": "f0bc0a2"
+   },
+   {
+    "anchors": 1,
+    "compatible": 16,
+    "hits": 1,
+    "new_calls": 0,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.0,
+    "q_rounded": 0.0,
+    "repo": "simov/slugify",
+    "retained_anchors": 1,
+    "seen_hits": 1,
+    "sha": "f7a91b6"
+   },
+   {
+    "anchors": 1,
+    "compatible": 36,
+    "hits": 1,
+    "new_calls": 1,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.02777777777777779,
+    "q_rounded": 0.028,
+    "repo": "epoberezkin/fast-deep-equal",
+    "retained_anchors": 1,
+    "seen_hits": 1,
+    "sha": "787ba53"
+   },
+   {
+    "anchors": 1,
+    "compatible": 17,
+    "hits": 1,
+    "new_calls": 0,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.0,
+    "q_rounded": 0.0,
+    "repo": "juliangruber/balanced-match",
+    "retained_anchors": 1,
+    "seen_hits": 1,
+    "sha": "a508f2c"
+   },
+   {
+    "anchors": 1,
+    "compatible": 18,
+    "hits": 1,
+    "new_calls": 4,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.2222222222222222,
+    "q_rounded": 0.222,
+    "repo": "mathiasbynens/punycode.js",
+    "retained_anchors": 1,
+    "seen_hits": 1,
+    "sha": "92f8796"
+   }
+  ],
+  "appendix_c": [
+   {
+    "anchors": 16,
+    "compatible": 129,
+    "hits": 24,
+    "new_calls": 43,
+    "new_hits": 8,
+    "output_hits": 8,
+    "q": 0.9999832644405553,
+    "q_rounded": 1.0,
+    "repo": "sindresorhus/decamelize",
+    "retained_anchors": 16,
+    "seen_hits": 16,
+    "sha": "5fb69c0",
+    "strict_hits": 6
+   },
+   {
+    "anchors": 12,
+    "compatible": 105,
+    "hits": 15,
+    "new_calls": 56,
+    "new_hits": 3,
+    "output_hits": 3,
+    "q": 0.9999971693186027,
+    "q_rounded": 1.0,
+    "repo": "sindresorhus/decamelize",
+    "retained_anchors": 12,
+    "seen_hits": 12,
+    "sha": "0eb37b4",
+    "strict_hits": 3
+   },
+   {
+    "anchors": 3,
+    "compatible": 91,
+    "hits": 3,
+    "new_calls": 56,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.9461250360126765,
+    "q_rounded": 0.946,
+    "repo": "sindresorhus/decamelize",
+    "retained_anchors": 3,
+    "seen_hits": 3,
+    "sha": "d8f982a",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 2,
+    "compatible": 351,
+    "hits": 2,
+    "new_calls": 35,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.18974358974358974,
+    "q_rounded": 0.19,
+    "repo": "sindresorhus/camelcase",
+    "retained_anchors": 2,
+    "seen_hits": 2,
+    "sha": "3433c29",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 5,
+    "compatible": 356,
+    "hits": 5,
+    "new_calls": 25,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.3066373457797035,
+    "q_rounded": 0.307,
+    "repo": "sindresorhus/camelcase",
+    "retained_anchors": 5,
+    "seen_hits": 5,
+    "sha": "97e8e40",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 0,
+    "compatible": 349,
+    "hits": 0,
+    "new_calls": 39,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.0,
+    "q_rounded": 0.0,
+    "repo": "sindresorhus/camelcase",
+    "retained_anchors": 0,
+    "seen_hits": 0,
+    "sha": "92d7f63",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 30,
+    "compatible": 249,
+    "hits": 30,
+    "new_calls": 0,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.0,
+    "q_rounded": 0.0,
+    "repo": "sindresorhus/pretty-bytes",
+    "retained_anchors": 30,
+    "seen_hits": 30,
+    "sha": "4e800a3",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 1,
+    "compatible": 219,
+    "hits": 1,
+    "new_calls": 44,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.2009132420091324,
+    "q_rounded": 0.201,
+    "repo": "sindresorhus/pretty-bytes",
+    "retained_anchors": 1,
+    "seen_hits": 1,
+    "sha": "5cb9c95",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 12,
+    "compatible": 218,
+    "hits": 12,
+    "new_calls": 44,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.9382715489334008,
+    "q_rounded": 0.938,
+    "repo": "sindresorhus/pretty-bytes",
+    "retained_anchors": 12,
+    "seen_hits": 12,
+    "sha": "059c979",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 259,
+    "compatible": 925,
+    "hits": 264,
+    "new_calls": 33,
+    "new_hits": 8,
+    "output_hits": 8,
+    "q": 0.999987919447084,
+    "q_rounded": 1.0,
+    "repo": "sindresorhus/normalize-url",
+    "retained_anchors": 256,
+    "seen_hits": 256,
+    "sha": "65f62ef",
+    "strict_hits": 8
+   },
+   {
+    "anchor_lines": [
+     250,
+     251,
+     252
+    ],
+    "anchors": 3,
+    "compatible": 662,
+    "hits": 11,
+    "new_calls": 310,
+    "new_hits": 8,
+    "output_hits": 8,
+    "q": 0.9991082110113684,
+    "q_rounded": 0.999,
+    "repo": "sindresorhus/normalize-url",
+    "retained_anchors": 3,
+    "seen_hits": 3,
+    "sha": "ef8df19",
+    "strict_hits": 7
+   },
+   {
+    "anchors": 17,
+    "compatible": 619,
+    "hits": 32,
+    "new_calls": 315,
+    "new_hits": 15,
+    "output_hits": 15,
+    "q": 0.9999999999453618,
+    "q_rounded": 1.0,
+    "repo": "sindresorhus/normalize-url",
+    "retained_anchors": 17,
+    "seen_hits": 17,
+    "sha": "5630770",
+    "strict_hits": 15
+   },
+   {
+    "anchors": 8,
+    "compatible": 256,
+    "hits": 8,
+    "new_calls": 0,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.0,
+    "q_rounded": 0.0,
+    "repo": "jpvanhal/inflection",
+    "retained_anchors": 8,
+    "seen_hits": 8,
+    "sha": "9326e91",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 6,
+    "compatible": 248,
+    "hits": 6,
+    "new_calls": 0,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.0,
+    "q_rounded": 0.0,
+    "repo": "jpvanhal/inflection",
+    "retained_anchors": 6,
+    "seen_hits": 6,
+    "sha": "9060778",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 2,
+    "compatible": 242,
+    "hits": 2,
+    "new_calls": 2,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.01649463324303002,
+    "q_rounded": 0.016,
+    "repo": "jpvanhal/inflection",
+    "retained_anchors": 2,
+    "seen_hits": 2,
+    "sha": "f1db1b3",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 2,
+    "compatible": 240,
+    "hits": 2,
+    "new_calls": 2,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.016631799163179917,
+    "q_rounded": 0.017,
+    "repo": "jpvanhal/inflection",
+    "retained_anchors": 2,
+    "seen_hits": 2,
+    "sha": "94078c8",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 21,
+    "compatible": 237,
+    "hits": 21,
+    "new_calls": 5,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.37378789413658864,
+    "q_rounded": 0.374,
+    "repo": "jpvanhal/inflection",
+    "retained_anchors": 21,
+    "seen_hits": 21,
+    "sha": "7b35f65",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 2,
+    "compatible": 93,
+    "hits": 2,
+    "new_calls": 0,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.0,
+    "q_rounded": 0.0,
+    "repo": "python/cpython",
+    "retained_anchors": 2,
+    "seen_hits": 2,
+    "sha": "1c598e0",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 2,
+    "compatible": 33,
+    "hits": 2,
+    "new_calls": 0,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.0,
+    "q_rounded": 0.0,
+    "repo": "python-humanize/humanize",
+    "retained_anchors": 2,
+    "seen_hits": 2,
+    "sha": "984526c",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 4,
+    "compatible": 29,
+    "hits": 4,
+    "new_calls": 0,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.0,
+    "q_rounded": 0.0,
+    "repo": "python-humanize/humanize",
+    "retained_anchors": 4,
+    "seen_hits": 4,
+    "sha": "33005e5",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 1,
+    "compatible": 25,
+    "hits": 1,
+    "new_calls": 0,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.0,
+    "q_rounded": 0.0,
+    "repo": "python-humanize/humanize",
+    "retained_anchors": 1,
+    "seen_hits": 1,
+    "sha": "03863fe",
+    "strict_hits": 0
+   }
+  ],
+  "changed_fixes": 6,
+  "duration_examples": [
+   {
+    "expected": -5,
+    "fixed": "P",
+    "input": "-5",
+    "line": 69,
+    "number": -5.0,
+    "parent": "F"
+   },
+   {
+    "expected": -5400000,
+    "fixed": "P",
+    "input": "-1.5h",
+    "line": 74,
+    "number": -1.5,
+    "parent": "F"
+   },
+   {
+    "expected": -37800000,
+    "fixed": "F",
+    "input": "-10.5h",
+    "line": 75,
+    "number": -10.5,
+    "parent": "F"
+   }
+  ],
+  "extension": {
+   "anchored": 5,
+   "eligible": 3,
+   "empty": 2,
+   "expected": 1.07,
+   "negative": 2,
+   "new_calls": 13,
+   "new_hits": 6,
+   "output_positive": 1,
+   "overlap": {
+    "both": 0,
+    "first_only": 2,
+    "neither": 0,
+    "second_only": 1
+   },
+   "owners": 3,
+   "positive": 1,
+   "positive_by_owner": {
+    "vercel": 1
+   },
+   "positive_projects": 1,
+   "repositories": 5,
+   "retained": 4,
+   "selected": 5
+  },
+  "extractor_tests": 24,
+  "initial": {
+   "anchored": 20,
+   "eligible": 13,
+   "empty": 7,
+   "expected": 7.99,
+   "negative": 8,
+   "new_calls": 970,
+   "new_hits": 42,
+   "output_positive": 5,
+   "overlap": {
+    "both": 5,
+    "first_only": 8,
+    "neither": 0,
+    "second_only": 0
+   },
+   "owners": 2,
+   "positive": 5,
+   "positive_by_owner": {
+    "sindresorhus": 5
+   },
+   "positive_projects": 2,
+   "repositories": 7,
+   "retained": 20,
+   "selected": 21
+  },
+  "initial_js": 12,
+  "initial_python": 9,
+  "omit_owner": {
+   "epoberezkin": {
+    "anchored": 24,
+    "eligible": 15,
+    "empty": 9,
+    "expected": 9.03,
+    "negative": 9,
+    "new_calls": 982,
+    "new_hits": 48,
+    "output_positive": 6,
+    "overlap": {
+     "both": 5,
+     "first_only": 9,
+     "neither": 0,
+     "second_only": 1
+    },
+    "owners": 4,
+    "positive": 6,
+    "positive_by_owner": {
+     "sindresorhus": 5,
+     "vercel": 1
+    },
+    "positive_projects": 3,
+    "repositories": 11,
+    "retained": 23,
+    "selected": 25
+   },
+   "jpvanhal": {
+    "anchored": 20,
+    "eligible": 13,
+    "empty": 7,
+    "expected": 8.65,
+    "negative": 7,
+    "new_calls": 974,
+    "new_hits": 48,
+    "output_positive": 6,
+    "overlap": {
+     "both": 5,
+     "first_only": 7,
+     "neither": 0,
+     "second_only": 1
+    },
+    "owners": 4,
+    "positive": 6,
+    "positive_by_owner": {
+     "sindresorhus": 5,
+     "vercel": 1
+    },
+    "positive_projects": 3,
+    "repositories": 11,
+    "retained": 19,
+    "selected": 21
+   },
+   "juliangruber": {
+    "anchored": 24,
+    "eligible": 16,
+    "empty": 8,
+    "expected": 9.06,
+    "negative": 10,
+    "new_calls": 983,
+    "new_hits": 48,
+    "output_positive": 6,
+    "overlap": {
+     "both": 5,
+     "first_only": 10,
+     "neither": 0,
+     "second_only": 1
+    },
+    "owners": 5,
+    "positive": 6,
+    "positive_by_owner": {
+     "sindresorhus": 5,
+     "vercel": 1
+    },
+    "positive_projects": 3,
+    "repositories": 11,
+    "retained": 23,
+    "selected": 25
+   },
+   "mathiasbynens": {
+    "anchored": 24,
+    "eligible": 15,
+    "empty": 9,
+    "expected": 8.83,
+    "negative": 9,
+    "new_calls": 979,
+    "new_hits": 48,
+    "output_positive": 6,
+    "overlap": {
+     "both": 5,
+     "first_only": 9,
+     "neither": 0,
+     "second_only": 1
+    },
+    "owners": 4,
+    "positive": 6,
+    "positive_by_owner": {
+     "sindresorhus": 5,
+     "vercel": 1
+    },
+    "positive_projects": 3,
+    "repositories": 11,
+    "retained": 23,
+    "selected": 25
+   },
+   "python": {
+    "anchored": 24,
+    "eligible": 16,
+    "empty": 8,
+    "expected": 9.06,
+    "negative": 10,
+    "new_calls": 983,
+    "new_hits": 48,
+    "output_positive": 6,
+    "overlap": {
+     "both": 5,
+     "first_only": 10,
+     "neither": 0,
+     "second_only": 1
+    },
+    "owners": 5,
+    "positive": 6,
+    "positive_by_owner": {
+     "sindresorhus": 5,
+     "vercel": 1
+    },
+    "positive_projects": 3,
+    "repositories": 11,
+    "retained": 23,
+    "selected": 25
+   },
+   "python-humanize": {
+    "anchored": 22,
+    "eligible": 16,
+    "empty": 6,
+    "expected": 9.06,
+    "negative": 10,
+    "new_calls": 983,
+    "new_hits": 48,
+    "output_positive": 6,
+    "overlap": {
+     "both": 5,
+     "first_only": 10,
+     "neither": 0,
+     "second_only": 1
+    },
+    "owners": 5,
+    "positive": 6,
+    "positive_by_owner": {
+     "sindresorhus": 5,
+     "vercel": 1
+    },
+    "positive_projects": 3,
+    "repositories": 11,
+    "retained": 21,
+    "selected": 23
+   },
+   "simov": {
+    "anchored": 24,
+    "eligible": 16,
+    "empty": 8,
+    "expected": 9.06,
+    "negative": 10,
+    "new_calls": 983,
+    "new_hits": 48,
+    "output_positive": 6,
+    "overlap": {
+     "both": 5,
+     "first_only": 10,
+     "neither": 0,
+     "second_only": 1
+    },
+    "owners": 5,
+    "positive": 6,
+    "positive_by_owner": {
+     "sindresorhus": 5,
+     "vercel": 1
+    },
+    "positive_projects": 3,
+    "repositories": 11,
+    "retained": 23,
+    "selected": 25
+   },
+   "sindresorhus": {
+    "anchored": 14,
+    "eligible": 6,
+    "empty": 8,
+    "expected": 1.47,
+    "negative": 5,
+    "new_calls": 22,
+    "new_hits": 6,
+    "output_positive": 1,
+    "overlap": {
+     "both": 0,
+     "first_only": 5,
+     "neither": 0,
+     "second_only": 1
+    },
+    "owners": 4,
+    "positive": 1,
+    "positive_by_owner": {
+     "vercel": 1
+    },
+    "positive_projects": 1,
+    "repositories": 8,
+    "retained": 13,
+    "selected": 14
+   },
+   "vercel": {
+    "anchored": 24,
+    "eligible": 15,
+    "empty": 9,
+    "expected": 8.24,
+    "negative": 10,
+    "new_calls": 975,
+    "new_hits": 42,
+    "output_positive": 5,
+    "overlap": {
+     "both": 5,
+     "first_only": 10,
+     "neither": 0,
+     "second_only": 0
+    },
+    "owners": 4,
+    "positive": 5,
+    "positive_by_owner": {
+     "sindresorhus": 5
+    },
+    "positive_projects": 2,
+    "repositories": 11,
+    "retained": 24,
+    "selected": 25
+   }
+  },
+  "project_rows": [
+   {
+    "anchored": 3,
+    "eligible": 3,
+    "empty": 0,
+    "expected": 2.95,
+    "negative": 1,
+    "new_calls": 155,
+    "new_hits": 11,
+    "output_positive": 2,
+    "overlap": {
+     "both": 2,
+     "first_only": 1,
+     "neither": 0,
+     "second_only": 0
+    },
+    "owners": 1,
+    "positive": 2,
+    "positive_by_owner": {
+     "sindresorhus": 2
+    },
+    "positive_projects": 1,
+    "repositories": 1,
+    "retained": 3,
+    "selected": 3
+   },
+   {
+    "anchored": 2,
+    "eligible": 2,
+    "empty": 0,
+    "expected": 0.5,
+    "negative": 2,
+    "new_calls": 60,
+    "new_hits": 0,
+    "output_positive": 0,
+    "overlap": {
+     "both": 0,
+     "first_only": 2,
+     "neither": 0,
+     "second_only": 0
+    },
+    "owners": 1,
+    "positive": 0,
+    "positive_by_owner": {},
+    "positive_projects": 0,
+    "repositories": 1,
+    "retained": 2,
+    "selected": 3
+   },
+   {
+    "anchored": 3,
+    "eligible": 2,
+    "empty": 1,
+    "expected": 1.14,
+    "negative": 2,
+    "new_calls": 88,
+    "new_hits": 0,
+    "output_positive": 0,
+    "overlap": {
+     "both": 0,
+     "first_only": 2,
+     "neither": 0,
+     "second_only": 0
+    },
+    "owners": 1,
+    "positive": 0,
+    "positive_by_owner": {},
+    "positive_projects": 0,
+    "repositories": 1,
+    "retained": 3,
+    "selected": 3
+   },
+   {
+    "anchored": 3,
+    "eligible": 3,
+    "empty": 0,
+    "expected": 3.0,
+    "negative": 0,
+    "new_calls": 658,
+    "new_hits": 31,
+    "output_positive": 3,
+    "overlap": {
+     "both": 3,
+     "first_only": 0,
+     "neither": 0,
+     "second_only": 0
+    },
+    "owners": 1,
+    "positive": 3,
+    "positive_by_owner": {
+     "sindresorhus": 3
+    },
+    "positive_projects": 1,
+    "repositories": 1,
+    "retained": 3,
+    "selected": 3
+   },
+   {
+    "anchored": 5,
+    "eligible": 3,
+    "empty": 2,
+    "expected": 0.41,
+    "negative": 3,
+    "new_calls": 9,
+    "new_hits": 0,
+    "output_positive": 0,
+    "overlap": {
+     "both": 0,
+     "first_only": 3,
+     "neither": 0,
+     "second_only": 0
+    },
+    "owners": 1,
+    "positive": 0,
+    "positive_by_owner": {},
+    "positive_projects": 0,
+    "repositories": 1,
+    "retained": 5,
+    "selected": 5
+   },
+   {
+    "anchored": 1,
+    "eligible": 0,
+    "empty": 1,
+    "expected": 0,
+    "negative": 0,
+    "new_calls": 0,
+    "new_hits": 0,
+    "output_positive": 0,
+    "overlap": {
+     "both": 0,
+     "first_only": 0,
+     "neither": 0,
+     "second_only": 0
+    },
+    "owners": 0,
+    "positive": 0,
+    "positive_by_owner": {},
+    "positive_projects": 0,
+    "repositories": 1,
+    "retained": 1,
+    "selected": 1
+   },
+   {
+    "anchored": 3,
+    "eligible": 0,
+    "empty": 3,
+    "expected": 0,
+    "negative": 0,
+    "new_calls": 0,
+    "new_hits": 0,
+    "output_positive": 0,
+    "overlap": {
+     "both": 0,
+     "first_only": 0,
+     "neither": 0,
+     "second_only": 0
+    },
+    "owners": 0,
+    "positive": 0,
+    "positive_by_owner": {},
+    "positive_projects": 0,
+    "repositories": 1,
+    "retained": 3,
+    "selected": 3
+   }
+  ],
+  "rows_v4": 9385,
+  "rows_v5": 10913,
+  "strict_positive": 5,
+  "table3": {
+   "camelcase": {
+    "anchored": 2,
+    "eligible": 2,
+    "empty": 0,
+    "expected": 0.5,
+    "negative": 2,
+    "new_calls": 60,
+    "new_hits": 0,
+    "output_positive": 0,
+    "overlap": {
+     "both": 0,
+     "first_only": 2,
+     "neither": 0,
+     "second_only": 0
+    },
+    "owners": 1,
+    "positive": 0,
+    "positive_by_owner": {},
+    "positive_projects": 0,
+    "repositories": 1,
+    "retained": 2,
+    "selected": 3
+   },
+   "cpython": {
+    "anchored": 1,
+    "eligible": 0,
+    "empty": 1,
+    "expected": 0,
+    "negative": 0,
+    "new_calls": 0,
+    "new_hits": 0,
+    "output_positive": 0,
+    "overlap": {
+     "both": 0,
+     "first_only": 0,
+     "neither": 0,
+     "second_only": 0
+    },
+    "owners": 0,
+    "positive": 0,
+    "positive_by_owner": {},
+    "positive_projects": 0,
+    "repositories": 1,
+    "retained": 1,
+    "selected": 1
+   },
+   "decamelize": {
+    "anchored": 3,
+    "eligible": 3,
+    "empty": 0,
+    "expected": 2.95,
+    "negative": 1,
+    "new_calls": 155,
+    "new_hits": 11,
+    "output_positive": 2,
+    "overlap": {
+     "both": 2,
+     "first_only": 1,
+     "neither": 0,
+     "second_only": 0
+    },
+    "owners": 1,
+    "positive": 2,
+    "positive_by_owner": {
+     "sindresorhus": 2
+    },
+    "positive_projects": 1,
+    "repositories": 1,
+    "retained": 3,
+    "selected": 3
+   },
+   "humanize": {
+    "anchored": 3,
+    "eligible": 0,
+    "empty": 3,
+    "expected": 0,
+    "negative": 0,
+    "new_calls": 0,
+    "new_hits": 0,
+    "output_positive": 0,
+    "overlap": {
+     "both": 0,
+     "first_only": 0,
+     "neither": 0,
+     "second_only": 0
+    },
+    "owners": 0,
+    "positive": 0,
+    "positive_by_owner": {},
+    "positive_projects": 0,
+    "repositories": 1,
+    "retained": 3,
+    "selected": 3
+   },
+   "inflection": {
+    "anchored": 5,
+    "eligible": 3,
+    "empty": 2,
+    "expected": 0.41,
+    "negative": 3,
+    "new_calls": 9,
+    "new_hits": 0,
+    "output_positive": 0,
+    "overlap": {
+     "both": 0,
+     "first_only": 3,
+     "neither": 0,
+     "second_only": 0
+    },
+    "owners": 1,
+    "positive": 0,
+    "positive_by_owner": {},
+    "positive_projects": 0,
+    "repositories": 1,
+    "retained": 5,
+    "selected": 5
+   },
+   "normalize-url": {
+    "anchored": 3,
+    "eligible": 3,
+    "empty": 0,
+    "expected": 3.0,
+    "negative": 0,
+    "new_calls": 658,
+    "new_hits": 31,
+    "output_positive": 3,
+    "overlap": {
+     "both": 3,
+     "first_only": 0,
+     "neither": 0,
+     "second_only": 0
+    },
+    "owners": 1,
+    "positive": 3,
+    "positive_by_owner": {
+     "sindresorhus": 3
+    },
+    "positive_projects": 1,
+    "repositories": 1,
+    "retained": 3,
+    "selected": 3
+   },
+   "pretty-bytes": {
+    "anchored": 3,
+    "eligible": 2,
+    "empty": 1,
+    "expected": 1.14,
+    "negative": 2,
+    "new_calls": 88,
+    "new_hits": 0,
+    "output_positive": 0,
+    "overlap": {
+     "both": 0,
+     "first_only": 2,
+     "neither": 0,
+     "second_only": 0
+    },
+    "owners": 1,
+    "positive": 0,
+    "positive_by_owner": {},
+    "positive_projects": 0,
+    "repositories": 1,
+    "retained": 3,
+    "selected": 3
+   }
+  },
+  "table4": {
+   "v4": {
+    "anchored": 24,
+    "eligible": 15,
+    "empty": 9,
+    "expected": 8.01,
+    "negative": 10,
+    "new_calls": 581,
+    "new_hits": 37,
+    "output_positive": 5,
+    "overlap": {
+     "both": 4,
+     "first_only": 10,
+     "neither": 0,
+     "second_only": 1
+    },
+    "owners": 5,
+    "positive": 5,
+    "positive_by_owner": {
+     "sindresorhus": 4,
+     "vercel": 1
+    },
+    "positive_projects": 3,
+    "repositories": 12,
+    "retained": 23,
+    "selected": 26
+   },
+   "v4_later": {
+    "anchored": 24,
+    "eligible": 16,
+    "empty": 9,
+    "expected": 9.01,
+    "negative": 10,
+    "new_calls": 858,
+    "new_hits": 45,
+    "output_positive": 6,
+    "overlap": {
+     "both": 4,
+     "first_only": 10,
+     "neither": 0,
+     "second_only": 2
+    },
+    "owners": 5,
+    "positive": 6,
+    "positive_by_owner": {
+     "sindresorhus": 5,
+     "vercel": 1
+    },
+    "positive_projects": 3,
+    "repositories": 12,
+    "retained": 23,
+    "selected": 26
+   },
+   "v5": {
+    "anchored": 25,
+    "eligible": 16,
+    "empty": 9,
+    "expected": 9.06,
+    "negative": 10,
+    "new_calls": 983,
+    "new_hits": 48,
+    "output_positive": 6,
+    "overlap": {
+     "both": 5,
+     "first_only": 10,
+     "neither": 0,
+     "second_only": 1
+    },
+    "owners": 5,
+    "positive": 6,
+    "positive_by_owner": {
+     "sindresorhus": 5,
+     "vercel": 1
+    },
+    "positive_projects": 3,
+    "repositories": 12,
+    "retained": 24,
+    "selected": 26
+   }
+  },
+  "v4_initial": [
+   {
+    "anchors": 11,
+    "compatible": 99,
+    "hits": 16,
+    "new_calls": 30,
+    "new_hits": 5,
+    "output_hits": 5,
+    "q": 0.9983076750189317,
+    "q_rounded": 0.998,
+    "repo": "sindresorhus/decamelize",
+    "retained_anchors": 11,
+    "seen_hits": 11,
+    "sha": "5fb69c0",
+    "strict_hits": 4
+   },
+   {
+    "anchors": 6,
+    "compatible": 83,
+    "hits": 9,
+    "new_calls": 40,
+    "new_hits": 3,
+    "output_hits": 3,
+    "q": 0.9982843533705208,
+    "q_rounded": 0.998,
+    "repo": "sindresorhus/decamelize",
+    "retained_anchors": 6,
+    "seen_hits": 6,
+    "sha": "0eb37b4",
+    "strict_hits": 3
+   },
+   {
+    "anchors": 3,
+    "compatible": 75,
+    "hits": 3,
+    "new_calls": 40,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.9030729359496483,
+    "q_rounded": 0.903,
+    "repo": "sindresorhus/decamelize",
+    "retained_anchors": 3,
+    "seen_hits": 3,
+    "sha": "d8f982a",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 2,
+    "compatible": 351,
+    "hits": 2,
+    "new_calls": 35,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.18974358974358974,
+    "q_rounded": 0.19,
+    "repo": "sindresorhus/camelcase",
+    "retained_anchors": 2,
+    "seen_hits": 2,
+    "sha": "3433c29",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 5,
+    "compatible": 356,
+    "hits": 5,
+    "new_calls": 25,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.3066373457797035,
+    "q_rounded": 0.307,
+    "repo": "sindresorhus/camelcase",
+    "retained_anchors": 5,
+    "seen_hits": 5,
+    "sha": "97e8e40",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 0,
+    "compatible": 349,
+    "hits": 0,
+    "new_calls": 39,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.0,
+    "q_rounded": 0.0,
+    "repo": "sindresorhus/camelcase",
+    "retained_anchors": 0,
+    "seen_hits": 0,
+    "sha": "92d7f63",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 30,
+    "compatible": 249,
+    "hits": 30,
+    "new_calls": 0,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.0,
+    "q_rounded": 0.0,
+    "repo": "sindresorhus/pretty-bytes",
+    "retained_anchors": 30,
+    "seen_hits": 30,
+    "sha": "4e800a3",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 1,
+    "compatible": 219,
+    "hits": 1,
+    "new_calls": 44,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.2009132420091324,
+    "q_rounded": 0.201,
+    "repo": "sindresorhus/pretty-bytes",
+    "retained_anchors": 1,
+    "seen_hits": 1,
+    "sha": "5cb9c95",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 12,
+    "compatible": 218,
+    "hits": 12,
+    "new_calls": 44,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.9382715489334008,
+    "q_rounded": 0.938,
+    "repo": "sindresorhus/pretty-bytes",
+    "retained_anchors": 12,
+    "seen_hits": 12,
+    "sha": "059c979",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 209,
+    "compatible": 716,
+    "hits": 214,
+    "new_calls": 33,
+    "new_hits": 8,
+    "output_hits": 8,
+    "q": 0.999994120558644,
+    "q_rounded": 1.0,
+    "repo": "sindresorhus/normalize-url",
+    "retained_anchors": 206,
+    "seen_hits": 206,
+    "sha": "65f62ef",
+    "strict_hits": 8
+   },
+   {
+    "anchor_lines": [],
+    "anchors": 0,
+    "compatible": 503,
+    "hits": 8,
+    "new_calls": 277,
+    "new_hits": 8,
+    "output_hits": 8,
+    "q": 0.9984504396455037,
+    "q_rounded": 0.998,
+    "repo": "sindresorhus/normalize-url",
+    "retained_anchors": 0,
+    "seen_hits": 0,
+    "sha": "ef8df19",
+    "strict_hits": 8
+   },
+   {
+    "anchors": 17,
+    "compatible": 479,
+    "hits": 32,
+    "new_calls": 268,
+    "new_hits": 15,
+    "output_hits": 15,
+    "q": 0.999999999999022,
+    "q_rounded": 1.0,
+    "repo": "sindresorhus/normalize-url",
+    "retained_anchors": 17,
+    "seen_hits": 17,
+    "sha": "5630770",
+    "strict_hits": 15
+   },
+   {
+    "anchors": 8,
+    "compatible": 256,
+    "hits": 8,
+    "new_calls": 0,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.0,
+    "q_rounded": 0.0,
+    "repo": "jpvanhal/inflection",
+    "retained_anchors": 8,
+    "seen_hits": 8,
+    "sha": "9326e91",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 6,
+    "compatible": 248,
+    "hits": 6,
+    "new_calls": 0,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.0,
+    "q_rounded": 0.0,
+    "repo": "jpvanhal/inflection",
+    "retained_anchors": 6,
+    "seen_hits": 6,
+    "sha": "9060778",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 2,
+    "compatible": 242,
+    "hits": 2,
+    "new_calls": 2,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.01649463324303002,
+    "q_rounded": 0.016,
+    "repo": "jpvanhal/inflection",
+    "retained_anchors": 2,
+    "seen_hits": 2,
+    "sha": "f1db1b3",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 2,
+    "compatible": 240,
+    "hits": 2,
+    "new_calls": 2,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.016631799163179917,
+    "q_rounded": 0.017,
+    "repo": "jpvanhal/inflection",
+    "retained_anchors": 2,
+    "seen_hits": 2,
+    "sha": "94078c8",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 21,
+    "compatible": 237,
+    "hits": 21,
+    "new_calls": 5,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.37378789413658864,
+    "q_rounded": 0.374,
+    "repo": "jpvanhal/inflection",
+    "retained_anchors": 21,
+    "seen_hits": 21,
+    "sha": "7b35f65",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 2,
+    "compatible": 93,
+    "hits": 2,
+    "new_calls": 0,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.0,
+    "q_rounded": 0.0,
+    "repo": "python/cpython",
+    "retained_anchors": 2,
+    "seen_hits": 2,
+    "sha": "1c598e0",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 2,
+    "compatible": 33,
+    "hits": 2,
+    "new_calls": 0,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.0,
+    "q_rounded": 0.0,
+    "repo": "python-humanize/humanize",
+    "retained_anchors": 2,
+    "seen_hits": 2,
+    "sha": "984526c",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 4,
+    "compatible": 29,
+    "hits": 4,
+    "new_calls": 0,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.0,
+    "q_rounded": 0.0,
+    "repo": "python-humanize/humanize",
+    "retained_anchors": 4,
+    "seen_hits": 4,
+    "sha": "33005e5",
+    "strict_hits": 0
+   },
+   {
+    "anchors": 1,
+    "compatible": 25,
+    "hits": 1,
+    "new_calls": 0,
+    "new_hits": 0,
+    "output_hits": 0,
+    "q": 0.0,
+    "q_rounded": 0.0,
+    "repo": "python-humanize/humanize",
+    "retained_anchors": 1,
+    "seen_hits": 1,
+    "sha": "03863fe",
+    "strict_hits": 0
+   }
+  ]
+ },
+ "provenance": {
+  "schema": "https://github.com/ASSERT-KTH/assert-research-agent/blob/main/schemas/provenance-v1.json",
+  "command": [
+   "python3",
+   "tables.py"
+  ],
+  "cwd": ".",
+  "inputs": [
+   {
+    "path": "controlled-probes.json",
+    "sha256": "da47b41b093948ee2c3ff35eeab9a4ea8037700931d1e06d230acc82fdd7aa52"
+   },
+   {
+    "path": "controlled-replay.json",
+    "sha256": "52d421b2c53d1ad015235a401fc5548216f773a3ddceac25ad4f3adbcec9fadf"
+   },
+   {
+    "path": "controlled-followup.json",
+    "sha256": "c2af2c848076115d65bc7071da6bebf6bd15a17ec38542fdb345c567da5d1fdb"
+   },
+   {
+    "path": "external-manifest.json",
+    "sha256": "cbaa358ae233d82507667234506ddde260110c04899a69f4ce78b2fc7c64f711"
+   },
+   {
+    "path": "external-python.json",
+    "sha256": "381e09f1d2ad515eac9f98dffc45204cf7dbe43a91e0390a8261b8b63863b568"
+   },
+   {
+    "path": "external-results.json",
+    "sha256": "859bce14a6fa436b8583e7f28845ac0f92904c3e46ac41eec64ba7dfea6164bf"
+   },
+   {
+    "path": "external-results-v5.json",
+    "sha256": "7bac6bbdd1a6044835956ba69d149029310779cd97e156204f3d2cb28b27dd74"
+   },
+   {
+    "path": "external-pyresults.json",
+    "sha256": "6a90bd0feea826db22d2336c97ca264717d319c8b8be1b8bbc2d897a1e6d9145"
+   },
+   {
+    "path": "extension-manifest.json",
+    "sha256": "c30ef3a91293714a4e71c679199b34db821f78c129befa6a43795121d427c1f8"
+   },
+   {
+    "path": "extension-observations.json",
+    "sha256": "4af2fe4e59068618cf8e1d82622662c956d50f982ba81da2debeb6574bd0f8e2"
+   },
+   {
+    "path": "extractor-tests.json",
+    "sha256": "234d35d676fa71aee31c7806f9b292c4c2f81848d7307b7b0cdc1e7f84dee945"
+   }
+  ],
+  "commit": "1e0e6361187bc6729d34575c8fadaa701a07339a",
+  "now": "2026-12-19T23:25:03+00:00",
+  "osaudit": "0.8.2"
+ }
+}
