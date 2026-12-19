@@ -1,0 +1,4 @@
+Condition,Direct passes,Hook passes,Hook blocks,Trials
+"Mutant, existing suite",9,9,3,12
+"Mutant, witness added",0,0,12,12
+"Original, witness added",12,12,0,12

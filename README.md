@@ -32,6 +32,7 @@ From a clean checkout, run the following with CPython 3.12 or 3.13, Bash, unzip 
 ```sh
 sha256sum -c SHA256SUMS
 python3 tables.py
+python3 -B export_tables.py --check
 unzip -q VerifyLoop-V5-Replication.zip -d replication
 (cd replication && bash check.sh)
 ```
@@ -40,11 +41,13 @@ unzip -q VerifyLoop-V5-Replication.zip -d replication
 
 | Paper | Evidence | Keys in tables.json |
 | --- | --- | --- |
-| Table 1, Figures 1–2 and Appendix A | [Fault applications](controlled-probes.json) and [replays](controlled-replay.json) | `controlled.table1`, `controlled.appendix_a`, `controlled.replay` |
-| Table 2 | [Hook trials](controlled-followup.json) | `controlled.table2`, `controlled.followup` |
-| Table 3 and Appendix C | [Initial sample](summary-v5.csv), [JavaScript](external-results-v5.json) and [Python](external-pyresults.json) | `historical.table3`, `historical.appendix_c` |
+| [Table 1](table-1.csv), Figures 1–2 and Appendix A | [Fault applications](controlled-probes.json) and [replays](controlled-replay.json) | `controlled.table1`, `controlled.appendix_a`, `controlled.replay` |
+| [Table 2](table-2.csv) | [Hook trials](controlled-followup.json) | `controlled.table2`, `controlled.followup` |
+| [Table 3](table-3.csv) and Appendix C | [Initial sample](summary-v5.csv), [JavaScript](external-results-v5.json) and [Python](external-pyresults.json) | `historical.table3`, `historical.appendix_c` |
 | Appendix B | [Five additional projects](extension-observations.json) | `historical.appendix_b` |
-| Table 4 and Figures 3–4 | [All pairs](pair-comparison.csv) and [original extraction](external-results.json) | `historical.table4`, `historical.appendix_b`, `historical.appendix_c` |
+| [Table 4](table-4.csv) and Figures 3–4 | [All pairs](pair-comparison.csv) and [original extraction](external-results.json) | `historical.table4`, `historical.appendix_b`, `historical.appendix_c` |
+
+[The CSV exporter](export_tables.py) recomputes all four tables from the observations. Run `python3 -B export_tables.py` to regenerate the files. Table 2 stores denominators in a separate column. Empty cells in Table 3 mean there were no eligible pairs. The total expected count uses unrounded pair probabilities.
 
 For the 24 extractor regression tests, run the following after unpacking the archive. We used Node.js 24.24.0.
 

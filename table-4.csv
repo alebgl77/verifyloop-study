@@ -1,0 +1,5 @@
+Comparison,Units,Both,First only,Second only,Neither
+Fault types,24,20,1,1,2
+"V4, anchor required",15,4,10,1,0
+"V4, later distinction",16,4,10,2,0
+"V5, anchor required",16,5,10,1,0

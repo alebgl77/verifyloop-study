@@ -1,0 +1,9 @@
+Project,Selected,Anchored,Eligible,Positive,Expected
+decamelize,3,3,3,2,2.95
+camelcase,3,2,2,0,0.50
+pretty-bytes,3,3,2,0,1.14
+normalize-url,3,3,3,3,3.00
+inflection,5,5,3,0,0.41
+CPython (textwrap),1,1,0,,
+humanize,3,3,0,,
+All projects,21,20,13,5,7.99
