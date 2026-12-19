@@ -1,0 +1,263 @@
+[
+  {
+    "repo": "jpvanhal/inflection",
+    "h": "1d1699df2a988bc3038326d1663ee2510df33a69",
+    "cases": [
+      {
+        "sha": "9326e91a11676a020705e6668322d202e7eb17c2",
+        "title": "fix: treat parameterize separators as literal text"
+      },
+      {
+        "sha": "9060778b40dfbb160f31ea5fb856699ff31130e3",
+        "title": "Preserve ordinal suffixes when titleizing text (#81)"
+      },
+      {
+        "sha": "f1db1b3b7298dc1acb777b4a03f23eaccb130235",
+        "title": "fix: add foot/feet irregular plural"
+      },
+      {
+        "sha": "94078c848c060ba2ad460720c1c499ea965e4da9",
+        "title": "fix: add goose/geese to dictionary"
+      },
+      {
+        "sha": "7b35f657d373c03853280f528c017e2db82e4336",
+        "title": "fix: preserve singular nouns gas, bias and atlas"
+      }
+    ],
+    "records": [
+      {
+        "ref": "9326e91a11676a020705e6668322d202e7eb17c2^",
+        "path": "inflection/__init__.py",
+        "blob": "63b8c71bea93b8f057da5ee2804f85a6ddad77cc"
+      },
+      {
+        "ref": "9326e91a11676a020705e6668322d202e7eb17c2^",
+        "path": "test_inflection.py",
+        "blob": "ba2f9011e2133d5657103cf4c867e0a02085588c"
+      },
+      {
+        "ref": "9326e91a11676a020705e6668322d202e7eb17c2",
+        "path": "inflection/__init__.py",
+        "blob": "82717cbd878acedc557cb65a2b468a142f1d9f3b"
+      },
+      {
+        "ref": "9326e91a11676a020705e6668322d202e7eb17c2",
+        "path": "test_inflection.py",
+        "blob": "5ed055a6d97a0efda6ce79e256ae35ff8522c9f6"
+      },
+      {
+        "ref": "9060778b40dfbb160f31ea5fb856699ff31130e3^",
+        "path": "test_inflection.py",
+        "blob": "da2ca0ed98dc450693fcceb2bc407e011b606a60"
+      },
+      {
+        "ref": "9060778b40dfbb160f31ea5fb856699ff31130e3^",
+        "path": "inflection/__init__.py",
+        "blob": "64a2b78dd128d600e85c4b303c6ec8f1be251176"
+      },
+      {
+        "ref": "9060778b40dfbb160f31ea5fb856699ff31130e3",
+        "path": "inflection/__init__.py",
+        "blob": "63b8c71bea93b8f057da5ee2804f85a6ddad77cc"
+      },
+      {
+        "ref": "9060778b40dfbb160f31ea5fb856699ff31130e3",
+        "path": "test_inflection.py",
+        "blob": "ba2f9011e2133d5657103cf4c867e0a02085588c"
+      },
+      {
+        "ref": "f1db1b3b7298dc1acb777b4a03f23eaccb130235^",
+        "path": "test_inflection.py",
+        "blob": "8a367eb98c617368c6f9adfa4f3bcd0468403f01"
+      },
+      {
+        "ref": "f1db1b3b7298dc1acb777b4a03f23eaccb130235^",
+        "path": "inflection/__init__.py",
+        "blob": "c5ae4dec83f2cc615b9d41524b9e6bdc38519ae9"
+      },
+      {
+        "ref": "f1db1b3b7298dc1acb777b4a03f23eaccb130235",
+        "path": "inflection/__init__.py",
+        "blob": "64a2b78dd128d600e85c4b303c6ec8f1be251176"
+      },
+      {
+        "ref": "f1db1b3b7298dc1acb777b4a03f23eaccb130235",
+        "path": "test_inflection.py",
+        "blob": "da2ca0ed98dc450693fcceb2bc407e011b606a60"
+      },
+      {
+        "ref": "94078c848c060ba2ad460720c1c499ea965e4da9^",
+        "path": "test_inflection.py",
+        "blob": "90d6238dcd269da837d933f3bbc0aa9f1a0458fa"
+      },
+      {
+        "ref": "94078c848c060ba2ad460720c1c499ea965e4da9^",
+        "path": "inflection/__init__.py",
+        "blob": "46148fe77722c26235856e42f952ac1d9f71a354"
+      },
+      {
+        "ref": "94078c848c060ba2ad460720c1c499ea965e4da9",
+        "path": "inflection/__init__.py",
+        "blob": "c5ae4dec83f2cc615b9d41524b9e6bdc38519ae9"
+      },
+      {
+        "ref": "94078c848c060ba2ad460720c1c499ea965e4da9",
+        "path": "test_inflection.py",
+        "blob": "8a367eb98c617368c6f9adfa4f3bcd0468403f01"
+      },
+      {
+        "ref": "7b35f657d373c03853280f528c017e2db82e4336^",
+        "path": "inflection/__init__.py",
+        "blob": "0d63519e581838c846754076f510fd3fcdcdd3e6"
+      },
+      {
+        "ref": "7b35f657d373c03853280f528c017e2db82e4336^",
+        "path": "test_inflection.py",
+        "blob": "3d4ace29661995667932904084841a05c616bfe2"
+      },
+      {
+        "ref": "7b35f657d373c03853280f528c017e2db82e4336",
+        "path": "inflection/__init__.py",
+        "blob": "29e253374506d0e25ecfbbfc03154f1da02ae931"
+      },
+      {
+        "ref": "7b35f657d373c03853280f528c017e2db82e4336",
+        "path": "test_inflection.py",
+        "blob": "2e59e88b92b08d9bddf19734339cf9d3d83a60b4"
+      },
+      {
+        "ref": "1d1699df2a988bc3038326d1663ee2510df33a69",
+        "path": "test_inflection.py",
+        "blob": "5ed055a6d97a0efda6ce79e256ae35ff8522c9f6"
+      }
+    ],
+    "src": "inflection/__init__.py",
+    "test": "test_inflection.py"
+  },
+  {
+    "repo": "python/cpython",
+    "h": "8b8627abb2dee0e5d854d08434edc04fc8000af2",
+    "cases": [
+      {
+        "sha": "1c598e04361dbfc9cf465f3a02f83715c11b028c",
+        "title": "gh-139065: Fix trailing space before long word in textwrap (GH-139070)"
+      }
+    ],
+    "records": [
+      {
+        "ref": "1c598e04361dbfc9cf465f3a02f83715c11b028c^",
+        "path": "Lib/textwrap.py",
+        "blob": "5ae439f5cd3b784594cd87cadc476c65db2453b6"
+      },
+      {
+        "ref": "1c598e04361dbfc9cf465f3a02f83715c11b028c^",
+        "path": "Lib/test/test_textwrap.py",
+        "blob": "cbd383ea4e2656196d721de5ca5ec5308cd00569"
+      },
+      {
+        "ref": "1c598e04361dbfc9cf465f3a02f83715c11b028c",
+        "path": "Lib/textwrap.py",
+        "blob": "41366fbf443a4fc46768a6745d0b9e64c1d3b056"
+      },
+      {
+        "ref": "1c598e04361dbfc9cf465f3a02f83715c11b028c",
+        "path": "Lib/test/test_textwrap.py",
+        "blob": "aca1f427656bb506c3ad369972e1e3ea2757d7d0"
+      },
+      {
+        "ref": "8b8627abb2dee0e5d854d08434edc04fc8000af2",
+        "path": "Lib/test/test_textwrap.py",
+        "blob": "aca1f427656bb506c3ad369972e1e3ea2757d7d0"
+      }
+    ],
+    "src": "Lib/textwrap.py",
+    "test": "Lib/test/test_textwrap.py"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "h": "14c36545fde4ae3798ea1a54010d14672e149f4c",
+    "cases": [
+      {
+        "sha": "984526c02448110a8392dde3f5e26096dfd7c729",
+        "title": "Fix intcomma overflow for large Python integers (#392)"
+      },
+      {
+        "sha": "33005e5abf19a5a1f0dd33441d73ff43fa906ca5",
+        "title": "Fix intcomma() failing with a string as input when ndigits is not None"
+      },
+      {
+        "sha": "03863fed6c2ba02cfd13d5b1e0b161f680c7b966",
+        "title": "Fix intcomma with ndigits=0"
+      }
+    ],
+    "records": [
+      {
+        "ref": "984526c02448110a8392dde3f5e26096dfd7c729^",
+        "path": "src/humanize/number.py",
+        "blob": "727435f274d8d4628dbc7c89d60c2d18462e53ae"
+      },
+      {
+        "ref": "984526c02448110a8392dde3f5e26096dfd7c729^",
+        "path": "tests/test_number.py",
+        "blob": "cf55ee1d2cde0db2324ced0193d4366577e44a51"
+      },
+      {
+        "ref": "984526c02448110a8392dde3f5e26096dfd7c729",
+        "path": "tests/test_number.py",
+        "blob": "6f0a664a133bd1c69e8e086ae69b04fedaeaf8b9"
+      },
+      {
+        "ref": "984526c02448110a8392dde3f5e26096dfd7c729",
+        "path": "src/humanize/number.py",
+        "blob": "2dfeffe4365fce954548580aa04e05ebedf2bf5d"
+      },
+      {
+        "ref": "33005e5abf19a5a1f0dd33441d73ff43fa906ca5^",
+        "path": "tests/test_number.py",
+        "blob": "7022fd63945027afdaca3028052ca51a08c48698"
+      },
+      {
+        "ref": "33005e5abf19a5a1f0dd33441d73ff43fa906ca5^",
+        "path": "src/humanize/number.py",
+        "blob": "e1fcaf4496bdbef74f882799f7cc16d3c41a9e38"
+      },
+      {
+        "ref": "33005e5abf19a5a1f0dd33441d73ff43fa906ca5",
+        "path": "src/humanize/number.py",
+        "blob": "ac134e3a6a5df3220b5f65076efdd6c15f1c0a5e"
+      },
+      {
+        "ref": "33005e5abf19a5a1f0dd33441d73ff43fa906ca5",
+        "path": "tests/test_number.py",
+        "blob": "b429931315732eccd8a1f864caf2104918d5471c"
+      },
+      {
+        "ref": "03863fed6c2ba02cfd13d5b1e0b161f680c7b966^",
+        "path": "tests/test_number.py",
+        "blob": "4ffa706b796bfa820e6d5b522cee5cbc2c444344"
+      },
+      {
+        "ref": "03863fed6c2ba02cfd13d5b1e0b161f680c7b966^",
+        "path": "src/humanize/number.py",
+        "blob": "08f0cd87713cc1c8b1251baf4672453bc8bb163e"
+      },
+      {
+        "ref": "03863fed6c2ba02cfd13d5b1e0b161f680c7b966",
+        "path": "tests/test_number.py",
+        "blob": "86767cf693a15b14e579a8fb9773409e71b77f9c"
+      },
+      {
+        "ref": "03863fed6c2ba02cfd13d5b1e0b161f680c7b966",
+        "path": "src/humanize/number.py",
+        "blob": "77475e31c03a86b1c525d1bca7963aaafac1543e"
+      },
+      {
+        "ref": "14c36545fde4ae3798ea1a54010d14672e149f4c",
+        "path": "tests/test_number.py",
+        "blob": "5fb12fa6b905ecb6d45a0f4af78b25b1d2f04a42"
+      }
+    ],
+    "src": "src/humanize/number.py",
+    "test": "tests/test_number.py"
+  }
+]

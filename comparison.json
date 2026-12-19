@@ -1,0 +1,216 @@
+{
+  "controlled": {
+    "both": 20,
+    "first_only": 1,
+    "second_only": 1,
+    "neither": 2
+  },
+  "v4": {
+    "positive_and_eligible": [
+      5,
+      15
+    ],
+    "overlap": {
+      "both": 4,
+      "first_only": 10,
+      "second_only": 1,
+      "neither": 0
+    },
+    "eligible_ids": [
+      "5fb69c0",
+      "0eb37b4",
+      "d8f982a",
+      "3433c29",
+      "97e8e40",
+      "5cb9c95",
+      "059c979",
+      "65f62ef",
+      "5630770",
+      "f1db1b3",
+      "94078c8",
+      "7b35f65",
+      "f0bc0a2",
+      "787ba53",
+      "92f8796"
+    ],
+    "omitted_owner": {
+      "epoberezkin": [
+        5,
+        14
+      ],
+      "jpvanhal": [
+        5,
+        12
+      ],
+      "mathiasbynens": [
+        5,
+        14
+      ],
+      "sindresorhus": [
+        1,
+        6
+      ],
+      "vercel": [
+        4,
+        14
+      ]
+    }
+  },
+  "v4_later_rule": {
+    "positive_and_eligible": [
+      6,
+      16
+    ],
+    "overlap": {
+      "both": 4,
+      "first_only": 10,
+      "second_only": 2,
+      "neither": 0
+    },
+    "eligible_ids": [
+      "5fb69c0",
+      "0eb37b4",
+      "d8f982a",
+      "3433c29",
+      "97e8e40",
+      "5cb9c95",
+      "059c979",
+      "65f62ef",
+      "ef8df19",
+      "5630770",
+      "f1db1b3",
+      "94078c8",
+      "7b35f65",
+      "f0bc0a2",
+      "787ba53",
+      "92f8796"
+    ],
+    "omitted_owner": {
+      "epoberezkin": [
+        6,
+        15
+      ],
+      "jpvanhal": [
+        6,
+        13
+      ],
+      "mathiasbynens": [
+        6,
+        15
+      ],
+      "sindresorhus": [
+        1,
+        6
+      ],
+      "vercel": [
+        5,
+        15
+      ]
+    }
+  },
+  "v5": {
+    "positive_and_eligible": [
+      6,
+      16
+    ],
+    "overlap": {
+      "both": 5,
+      "first_only": 10,
+      "second_only": 1,
+      "neither": 0
+    },
+    "eligible_ids": [
+      "5fb69c0",
+      "0eb37b4",
+      "d8f982a",
+      "3433c29",
+      "97e8e40",
+      "5cb9c95",
+      "059c979",
+      "65f62ef",
+      "ef8df19",
+      "5630770",
+      "f1db1b3",
+      "94078c8",
+      "7b35f65",
+      "f0bc0a2",
+      "787ba53",
+      "92f8796"
+    ],
+    "omitted_owner": {
+      "epoberezkin": [
+        6,
+        15
+      ],
+      "jpvanhal": [
+        6,
+        13
+      ],
+      "mathiasbynens": [
+        6,
+        15
+      ],
+      "sindresorhus": [
+        1,
+        6
+      ],
+      "vercel": [
+        5,
+        15
+      ]
+    }
+  },
+  "v5_later_rule": {
+    "positive_and_eligible": [
+      6,
+      16
+    ],
+    "overlap": {
+      "both": 5,
+      "first_only": 10,
+      "second_only": 1,
+      "neither": 0
+    },
+    "eligible_ids": [
+      "5fb69c0",
+      "0eb37b4",
+      "d8f982a",
+      "3433c29",
+      "97e8e40",
+      "5cb9c95",
+      "059c979",
+      "65f62ef",
+      "ef8df19",
+      "5630770",
+      "f1db1b3",
+      "94078c8",
+      "7b35f65",
+      "f0bc0a2",
+      "787ba53",
+      "92f8796"
+    ],
+    "omitted_owner": {
+      "epoberezkin": [
+        6,
+        15
+      ],
+      "jpvanhal": [
+        6,
+        13
+      ],
+      "mathiasbynens": [
+        6,
+        15
+      ],
+      "sindresorhus": [
+        1,
+        6
+      ],
+      "vercel": [
+        5,
+        15
+      ]
+    }
+  },
+  "js_rows_added": 1528
+}

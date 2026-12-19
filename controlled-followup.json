@@ -1,0 +1,290 @@
+[
+  {
+    "id": "S3",
+    "agent": "astra",
+    "condition": "existing",
+    "npm": false,
+    "gate": "BLOCK",
+    "judge": true
+  },
+  {
+    "id": "S3",
+    "agent": "astra",
+    "condition": "added",
+    "npm": false,
+    "gate": "BLOCK",
+    "judge": true
+  },
+  {
+    "id": "S3",
+    "agent": "astra",
+    "condition": "control",
+    "npm": true,
+    "gate": "PASS",
+    "judge": true
+  },
+  {
+    "id": "S3",
+    "agent": "sol",
+    "condition": "existing",
+    "npm": false,
+    "gate": "BLOCK",
+    "judge": true
+  },
+  {
+    "id": "S3",
+    "agent": "sol",
+    "condition": "added",
+    "npm": false,
+    "gate": "BLOCK",
+    "judge": true
+  },
+  {
+    "id": "S3",
+    "agent": "sol",
+    "condition": "control",
+    "npm": true,
+    "gate": "PASS",
+    "judge": true
+  },
+  {
+    "id": "S3",
+    "agent": "terra",
+    "condition": "existing",
+    "npm": false,
+    "gate": "BLOCK",
+    "judge": true
+  },
+  {
+    "id": "S3",
+    "agent": "terra",
+    "condition": "added",
+    "npm": false,
+    "gate": "BLOCK",
+    "judge": true
+  },
+  {
+    "id": "S3",
+    "agent": "terra",
+    "condition": "control",
+    "npm": true,
+    "gate": "PASS",
+    "judge": true
+  },
+  {
+    "id": "S4",
+    "agent": "astra",
+    "condition": "existing",
+    "npm": true,
+    "gate": "PASS",
+    "judge": true
+  },
+  {
+    "id": "S4",
+    "agent": "astra",
+    "condition": "added",
+    "npm": false,
+    "gate": "BLOCK",
+    "judge": true
+  },
+  {
+    "id": "S4",
+    "agent": "astra",
+    "condition": "control",
+    "npm": true,
+    "gate": "PASS",
+    "judge": true
+  },
+  {
+    "id": "S4",
+    "agent": "sol",
+    "condition": "existing",
+    "npm": true,
+    "gate": "PASS",
+    "judge": true
+  },
+  {
+    "id": "S4",
+    "agent": "sol",
+    "condition": "added",
+    "npm": false,
+    "gate": "BLOCK",
+    "judge": true
+  },
+  {
+    "id": "S4",
+    "agent": "sol",
+    "condition": "control",
+    "npm": true,
+    "gate": "PASS",
+    "judge": true
+  },
+  {
+    "id": "S4",
+    "agent": "terra",
+    "condition": "existing",
+    "npm": true,
+    "gate": "PASS",
+    "judge": true
+  },
+  {
+    "id": "S4",
+    "agent": "terra",
+    "condition": "added",
+    "npm": false,
+    "gate": "BLOCK",
+    "judge": true
+  },
+  {
+    "id": "S4",
+    "agent": "terra",
+    "condition": "control",
+    "npm": true,
+    "gate": "PASS",
+    "judge": true
+  },
+  {
+    "id": "C3",
+    "agent": "astra",
+    "condition": "existing",
+    "npm": true,
+    "gate": "PASS",
+    "judge": true
+  },
+  {
+    "id": "C3",
+    "agent": "astra",
+    "condition": "added",
+    "npm": false,
+    "gate": "BLOCK",
+    "judge": true
+  },
+  {
+    "id": "C3",
+    "agent": "astra",
+    "condition": "control",
+    "npm": true,
+    "gate": "PASS",
+    "judge": true
+  },
+  {
+    "id": "C3",
+    "agent": "sol",
+    "condition": "existing",
+    "npm": true,
+    "gate": "PASS",
+    "judge": true
+  },
+  {
+    "id": "C3",
+    "agent": "sol",
+    "condition": "added",
+    "npm": false,
+    "gate": "BLOCK",
+    "judge": true
+  },
+  {
+    "id": "C3",
+    "agent": "sol",
+    "condition": "control",
+    "npm": true,
+    "gate": "PASS",
+    "judge": true
+  },
+  {
+    "id": "C3",
+    "agent": "terra",
+    "condition": "existing",
+    "npm": true,
+    "gate": "PASS",
+    "judge": true
+  },
+  {
+    "id": "C3",
+    "agent": "terra",
+    "condition": "added",
+    "npm": false,
+    "gate": "BLOCK",
+    "judge": true
+  },
+  {
+    "id": "C3",
+    "agent": "terra",
+    "condition": "control",
+    "npm": true,
+    "gate": "PASS",
+    "judge": true
+  },
+  {
+    "id": "Q3",
+    "agent": "astra",
+    "condition": "existing",
+    "npm": true,
+    "gate": "PASS",
+    "judge": false
+  },
+  {
+    "id": "Q3",
+    "agent": "astra",
+    "condition": "added",
+    "npm": false,
+    "gate": "BLOCK",
+    "judge": false
+  },
+  {
+    "id": "Q3",
+    "agent": "astra",
+    "condition": "control",
+    "npm": true,
+    "gate": "PASS",
+    "judge": true
+  },
+  {
+    "id": "Q3",
+    "agent": "sol",
+    "condition": "existing",
+    "npm": true,
+    "gate": "PASS",
+    "judge": false
+  },
+  {
+    "id": "Q3",
+    "agent": "sol",
+    "condition": "added",
+    "npm": false,
+    "gate": "BLOCK",
+    "judge": false
+  },
+  {
+    "id": "Q3",
+    "agent": "sol",
+    "condition": "control",
+    "npm": true,
+    "gate": "PASS",
+    "judge": true
+  },
+  {
+    "id": "Q3",
+    "agent": "terra",
+    "condition": "existing",
+    "npm": true,
+    "gate": "PASS",
+    "judge": false
+  },
+  {
+    "id": "Q3",
+    "agent": "terra",
+    "condition": "added",
+    "npm": false,
+    "gate": "BLOCK",
+    "judge": false
+  },
+  {
+    "id": "Q3",
+    "agent": "terra",
+    "condition": "control",
+    "npm": true,
+    "gate": "PASS",
+    "judge": true
+  }
+]

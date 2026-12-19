@@ -1,0 +1,374 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,booktabs,graphicx,xcolor,hyperref}
+\definecolor{ink}{HTML}{123449}
+\definecolor{accent}{HTML}{006B66}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=ink,pdftitle={What Does a Second Test Suite Catch?},pdfauthor={Alexandre Beguel}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\topic}[1]{\par\textbf{\color{ink}#1}\quad}
+\newcommand{\head}[1]{\noindent{\small\sffamily\color{accent}VERIFYLOOP\hfill #1}\par\vspace{7pt}{\color{accent}\hrule}\vspace{6pt}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\head{RESEARCH MANUSCRIPT / V5 \quad / \quad 20 DECEMBER 2026}
+{\raggedright\color{ink}\LARGE\bfseries What Does a Second Test Suite Catch?\par}
+{\large Shared misses in agent-written code and input reuse across historical fixes\par}
+\textbf{Alexandre Beguel}\quad Independent researcher, France\hfill
+\href{https://github.com/alebgl77/verifyloop-study}{\small Replication data and code (V5)}
+
+\topic{Abstract}
+Searching for \texttt{ss} in a single German letter (\ss{}) produced a match extending past the end of the string. Both test suites passed the deliberately faulty program. Across six JavaScript tasks, we introduced 24 fault types into three saved agent solutions per task. The project suite caught 21 types. A separately authored suite caught one of the three missed by the project suite. Both missed the invalid span and a change to the Unicode representation of a CSV field. In 36 simulated trials, VerifyLoop enforced the project command's verdict every time.
+
+We also replayed examples from later tests against 26 historical fixes and their parents in 12 repositories. For 16 fixes we extracted both a distinguishing regression example at fix time and a compatible new input from later tests. New inputs distinguished six of these fixes from their parents. For one duration parser, six new calls exposed the change even though none of the original regression inputs recurred. These selected cases show why a review should identify which additional examples change the verdict. They cannot establish a population rate.
+
+\section{Motivation}
+If a project command passes, what would another check catch? An engineer can compare the failures of two suites on exactly the same faulty program. For a historical fix, the engineer can instead compare two sets of inputs against the same revisions. In both comparisons we ask which differences only the second source of evidence reveals.
+
+\textbf{RQ1.} Which fault types does the separate suite catch after the project suite passes?
+
+\textbf{RQ2.} Which requirements escape both suites?
+
+\textbf{RQ3.} Does the verification hook enforce the project result when we change an assertion?
+
+\textbf{RQ4.} For fixes with a distinguishing example extracted at fix time and at least one compatible new input later, do the new inputs distinguish the fix from its parent?
+
+\vspace{3pt}
+\noindent\includegraphics[width=\linewidth]{design.pdf}\par
+{\small\textbf{Figure 1. Two comparisons.} The upper row holds the fault fixed and changes the evaluator. The lower row holds the revisions fixed and changes the input set. Only the first study requires agent-written code.}
+\newpage
+\head{DESIGN}
+\section{Prior work and study design}
+The oracle problem concerns how a test determines the correct result for a given input \cite{oracle}. EvalPlus showed how additional inputs can expose faults in generated programs \cite{eval}. Studies of SWE-bench have examined weak tests, solution leakage and the gap between a passing patch and the intended change \cite{plus,wang}. Li et al.\ use program variants to guide repository-level test augmentation \cite{li}. Mutants have also been studied as proxies for real defects \cite{just}.
+
+We record the verdict of each suite on each faulty implementation. We then check whether the VerifyLoop hook enforces the project verdict at the end of a simulated agent turn. The hook runs the project command. Counting it as a third evaluator would count the same evidence twice.
+
+\topic{Phase A. Replay}
+We used the public VerifyLoop study \cite{repo}. It contains six specifications, visible smoke checks, later acceptance checks and a withheld executable judge for each task. The study reports three agent sessions with one batch of six submissions per session. A separate agent wrote the second suite from the requirements and starter code. We call this second suite of JavaScript assertions the judge. No model grades the outputs during replay.
+
+Each of the 18 originals passed the full suite and the judge. The published harness wraps each original with a predefined task-specific fault and evaluates it under smoke-only and full configurations. The resulting 18 original and 36 seeded rows matched the saved JSON byte for byte. All 18 seeded solutions passed smoke checks, and all failed the full suite and judge. The hook followed the command in all 54 rows. The six faults had been designed against the project checks, so this result motivates a broader probe set.
+
+\topic{Phase B. Additional probes}
+We constructed four new wrappers per task (Appendix A). Each changes one behavior at the function boundary. We consulted specifications and examples before designing them. The set was exploratory, without blinding or preregistration. We kept all 24 types. For each of the 72 applications, the original had to produce the specified result on the witness input and the wrapper had to deviate from it. Exceptions expected by a witness were checked by type. All 72 pairs met both conditions.
+
+We ran the smoke, acceptance and judge scripts in separate Node processes for each mutant. A project pass requires both smoke and acceptance to pass. We counted failed assertions and uncaught application range errors as rejections. An initial run halted on such an exception. We made that category explicit and reran the entire matrix. Other unexpected process errors abort the experiment. No hook result is inferred from this phase.
+
+\topic{Selection and unit of analysis}
+The catalogue covers sign, ordering and integer width in billing, date validation, Unicode and whitespace handling, and queue eligibility. A witness is a single example derived from the task contract. Its expected result is fixed in the catalogue rather than computed from the submitted program. We retained easy faults even if visible tests caught them. The 24 transformations represent six clusters of four. There is no random sampling model. We report the complete cross-tabulation and examine sensitivity to dropping tasks instead of treating executions as independent trials.
+
+\newpage
+\head{RESULTS}
+\section{Paired outcomes}
+For a mutation type $i$, let $P_i$ and $J_i$ equal one when the project and judge respectively accept the faulty program. For each type, all three implementations produced the same vector of suite decisions. We therefore report the 24 types once each. The 72 applications test consistency across these saved solutions.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Mutation types & Judge rejects & Judge accepts & Total\\
+\midrule
+Project rejects & 20 & 1 (S3) & 21\\
+Project accepts & 1 (Q3) & \textbf{2 (S4, C3)} & 3\\
+\midrule
+Total & 21 & 3 & 24\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 1.} Each entry counts witnessed faults. The lower-right cell contains two incorrect behaviors that both suites accept. IDs refer to Appendix A.}
+
+\topic{RQ1. Marginal coverage}
+Smoke checks rejected 8 types. Acceptance checks alone rejected 20. Their union rejected 21 because one defect, Q2, was caught by smoke alone. A reviewer replacing smoke checks with acceptance checks would lose that detection. The judge also rejected 21 types. The additional number detected when requiring a judge pass is
+\[
+  \sum_{i=1}^{24} P_i(1-J_i) = 1.
+\]
+Only the queue fault Q3 contributes (Figure 2). The combined rule rejects 22 of 24 types (91.7\%), compared with 21 of 24 (87.5\%) for the project suite. The two suites agree on 22 decisions, including both shared misses. The 22 agreements and the 22 detections under the combined rule are different sets. Equal detection counts conceal a different error on each side.
+
+\topic{RQ2. Shared misses}
+The project accepts S4, C3 and Q3. The judge accepts S4, C3 and S3. Among the three project misses, two survive the judge. Treating the observed marginal miss fractions as independent probabilities would yield $24(3/24)^2=0.375$ expected shared misses under that hypothetical model. The observed count is two. This arithmetic illustrates the assumption behind multiplying miss rates. The tasks and probes were deliberately chosen, so it provides no test of statistical independence.
+
+\topic{Sensitivity}
+D1 and B4 triggered uncaught range errors in at least one suite. Removing both types entirely leaves 22 types, 18 joint rejections, the same two disagreements and the same two shared misses. Removing the queue task eliminates the entire marginal gain from adding the judge. Removing either search or CSV reduces the shared misses to one. The conclusion depends on which requirements are represented.
+
+
+\vspace{2pt}
+\noindent\includegraphics[width=\linewidth]{verdicts.pdf}\par
+{\small\textbf{Figure 2. Paired verdicts by fault type.} The judge alone detects Q3. The project alone detects S3. Both miss S4 and C3. Each column summarizes the same verdicts across all three implementations.}
+\newpage
+\head{COUNTEREXAMPLES}
+\section{Tracing a verdict back to an assertion}
+We selected the four types accepted by at least one of the two evaluators. Their witnesses tie each decision to an observable requirement.
+
+\topic{S4. Substitution changes the search contract}
+The specified algorithm decomposes grapheme clusters, removes marks and applies lowercasing. It does not expand the German sharp s (U+00DF) into two letters. Searching a single sharp s for \texttt{ss} should return an empty list. A wrapper that expands the input first returns the interval $[0,2)$, which extends beyond the single UTF-16 code unit in the input. Both suites pass. Checking that every span ends within the original text would also expose this instance.
+
+\topic{C3. A visually unchanged field}
+The CSV specification requires preservation of the input text. A single field containing U+0065 followed by U+0301 should retain both code points. Applying NFC after parsing gives U+00E9. The rendered strings may look identical. Both suites pass the altered parser. A literal comparison with the decomposed value catches it.
+
+\topic{Q3 and S3. Opposite disagreements}
+A job due at 1.5 is ready at time 1.5. Rounding the clock down to 1 omits it. Only the judge catches Q3. Conversely, trimming the leading space in \texttt{" a"} before searching for \texttt{"a"} shifts the expected span from $[1,2)$ to $[0,1)$. Only the project catches S3.
+
+\subsection*{RQ3. Controlled follow-up}
+For each of these four types and each saved solution, we used the repository's replay function with temporary Git repositories and simulated submit and stop events. We executed the project command directly and through the hook. We then appended the corresponding witness assertion to the acceptance script and repeated the trial, including an unmodified control with the same added assertion.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Condition & Direct passes & Hook passes & Hook blocks\\
+\midrule
+Mutant, existing suite & 9/12 & 9/12 & 3/12\\
+Mutant, witness added & 0/12 & 0/12 & 12/12\\
+Original, witness added & 12/12 & 12/12 & 0/12\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 2.} The twelve controls use nine original submissions. The two search probes reuse each search solution with different assertions.}
+
+All 36 decisions agreed with direct execution. S3 already failed. The nine newly blocked runs came from S4, C3 and Q3. Because the assertions encode the known counterexamples, this checks the path from assertion to hook response. Discovery on unseen defects remains unmeasured.
+
+\newpage
+\head{REPOSITORY STUDY}
+\section{Can later tests distinguish a fix on new inputs?}
+The added assertions in Section 4 target known faults. How much evidence would remain if we removed every input extracted at fix time? We ask this question on historical fixes with later tests. Prior work studies test chronology in fault localization \cite{rafi}. Here we track individual calls.
+
+\topic{Sampling}
+We selected 21 fixes from seven repositories with accessible source and tests, examining nine Python cases after the twelve JavaScript cases. We then chose one fix in each of five other JavaScript projects under distinct additional accounts. We read those tests and recorded the extraction rules locally before execution. The sample was purposive and had no public preregistration. Each snapshot descends from the fix.
+
+\topic{Three revisions}
+For each change we obtained the immediate first parent $B$, the fix $F$ and tests at the later snapshot $L$. We ran extracted examples against both $B$ and $F$. We did not run the implementation at $L$. A test with arguments $x$ and expected output $y$ is compatible if $F(x)=y$. A compatible test distinguishes the pair if $B$ returns another value or throws. This is a behavioral difference. A single change may alter several behaviors, and the later test need not target the originally reported defect.
+
+\topic{Eligibility}
+An \emph{anchor} is a distinguishing example added at $F$ or one whose expected output changed there. Let $C$ be the compatible calls extracted from $L$ and $D$ the calls in $C$ that distinguish the revisions. We match by function and arguments, ignoring expected output and test names. We count each key once per stage. With $I_F$ the keys extracted at $F$, the new calls are $N=C\setminus I_F$. An eligible pair has an extracted anchor and a nonempty $N$. The outcome is whether $N\cap D$ is nonempty. An input may appear elsewhere in the source yet escape extraction.
+
+\topic{Revision of the extractor}
+After finding missed assertions, we reran all twelve initial JavaScript pairs with support for local constants and object spreads. Section 6 separates that change from a change in eligibility. The Python and five additional project adapters are unchanged.
+
+\topic{Size control}
+Removing inherited examples leaves fewer tests. If we instead retained $m=|N|$ inputs uniformly without replacement from $n=|C|$, including $d=|D|$ distinguishing inputs in the pool, the probability of retaining at least one would be
+\[
+ q=1-{\binom{n-d}{m}}\big/{\binom{n}{m}} .
+\]
+Summing $q$ gives a descriptive reference count. This comparison holds size fixed within a pair. It does not adjust for test intent or the number of behaviors changed.
+
+
+\vspace{2pt}
+\noindent\includegraphics[width=\linewidth]{selection.pdf}\par
+{\small\textbf{Figure 3. Sample selection.} Eligibility requires an anchor and a compatible new input. The last column counts eligible pairs distinguished on new inputs under the revised extraction.}
+\newpage
+\head{HISTORICAL PAIRS}
+\section{What survives the input exclusion?}
+Of the 21 initial fixes, 20 have an extracted anchor. All 20 retain at least one distinguishing anchor input in the later snapshot. Seven have no compatible new call. Among the thirteen with compatible new calls, five remain distinguishable after excluding all fix-time inputs.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Project & Selected & Anchored & Eligible & Positive & Expected\\
+\midrule
+decamelize & 3 & 3 & 3 & 2 & 2.95\\
+camelcase & 3 & 2 & 2 & 0 & 0.50\\
+pretty-bytes & 3 & 3 & 2 & 0 & 1.14\\
+normalize-url & 3 & 3 & 3 & 3 & 3.00\\
+inflection & 5 & 5 & 3 & 0 & 0.41\\
+CPython (textwrap) & 1 & 1 & 0 & -- & --\\
+humanize & 3 & 3 & 0 & -- & --\\
+\midrule
+All projects & 21 & 20 & 13 & 5 & 7.99\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 3. Initial sample, revised extraction.} Positive means at least one distinguishing new input. Expected sums $q$ over eligible pairs before rounding. Dashes mark empty comparisons.}
+
+\topic{One missed variable changes the denominator}
+The original extractor recognized literal arguments. In normalize-url (\texttt{ef8df19}), three assertions use a local options object. For example, with explicit port removal enabled, the parent returns \texttt{localhost:9802} and the fix returns the expected \texttt{http://localhost}. All three \href{https://github.com/sindresorhus/normalize-url/blob/ef8df19efb52c353f539ec899e2a5f989d3c6726/test.js\#L244-L252}{assertions} distinguish the revisions. The original extractor missed all three. The revised extractor recovers them and identifies eight distinguishing new calls out of 310 compatible new calls, compared with eight out of 277 before re-extraction.
+
+\topic{Two ways to reach six of sixteen}
+Across both samples, V4 found five positives among fifteen eligible pairs. In a post hoc sensitivity analysis on those same observations, we required a later distinction and a compatible new input, dropping the fix-time anchor requirement. This admits \texttt{ef8df19} and yields six of sixteen. Revising the extractor while keeping the original anchor rule admits the same case for a different reason. Both analyses use the same fixes. Table 4 shows why the identical totals mask a change in the evidence.
+
+\topic{How much did extraction change?}
+The revised pass retained all 9,385 original JavaScript input records and their paired outcomes. It added 1,528 records across six fixes in decamelize and normalize-url. A record counts a key once per stage and pair. A shared snapshot can therefore contribute more than once. Among eligible initial pairs, 42 of 970 new calls distinguish the revisions. Excluding repeated first arguments still gives five positive pairs. Requiring different return values also leaves five.
+
+\topic{Why the choice of inputs matters}
+For pretty-bytes (\texttt{059c979}), drawing 44 of 218 compatible calls at random gives a 0.938 probability of retaining a distinction. None of the 44 new calls does. All twelve distinguishing calls use inputs already present at the fix.
+\newpage
+\head{ADDITIONAL PROJECTS}
+\section{Does the pattern recur under other owners?}
+All five additional fixes had an anchor. The later balanced-match test file was byte-identical to the one at the fix. In slugify the later file added an extracted call whose expected value the fix did not produce. Neither project supplied a compatible new call. The other three projects supplied thirteen such calls. Six distinguished the revisions, all in \texttt{ms}.
+
+\noindent\includegraphics[width=\linewidth]{pairs.pdf}\par
+{\small\textbf{Figure 4. All 16 eligible changes.} The last three rows show the extension. Position gives $q$ from Section 5. Squares indicate at least one distinguishing new call and circles indicate none. Counts show distinguishing calls divided by compatible new calls.}
+
+\topic{A regression survives without its original inputs}
+The \texttt{ms} fix added three negative durations, including \texttt{-5}. None of the three input strings recurs in the extracted snapshot. Six different strings expose the change. For example, \texttt{-1.5h} returns \texttt{undefined} on the parent and $-5{,}400{,}000$ milliseconds on the fix. The later expectation for \texttt{-10.5h} fails on both revisions. The compatibility filter excludes it. The six successful calls exercise related spellings of a single feature.
+
+\topic{The opposite outcome}
+Both fast-deep-equal and punycode.js retain an anchor. Neither distinguishes the revisions on new inputs. Their opportunities are sparse, with one and four compatible new calls respectively. A zero here says little about what a larger set of examples might detect.
+
+\topic{Dependence on repository ownership}
+Five of six positive fixes belong to two projects under one account. Removing its four projects leaves one positive among six eligible pairs. Removing \texttt{ms} instead leaves five of fifteen. Five GitHub accounts contribute eligible pairs. Distinct accounts do not establish independent authorship.
+\newpage
+\head{INTERPRETATION}
+\section{What does the second check contribute?}
+The judge catches one fault type that the project misses. In the revised historical comparison, new inputs alone distinguish one fix that the previously seen inputs miss. The units differ. The shared question is whether either source of evidence changes the verdict.
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Comparison & Both & First only & Second only & Neither\\
+\midrule
+Fault types (24) & 20 & 1 & 1 & 2\\
+\midrule
+V4, anchor required (15) & 4 & 10 & 1 & 0\\
+V4, later distinction (16) & 4 & 10 & 2 & 0\\
+V5, anchor required (16) & 5 & 10 & 1 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 4. Overlap of detections.} In the first row the project suite comes first and the judge second. For each historical row, the first set contains compatible later inputs also extracted at fix time. The second contains compatible new inputs. Each set counts as positive if any call distinguishes the pair. The rows overlap and must not be added.}
+
+\topic{What the same total hides}
+Both analyses with sixteen pairs have six positives on new inputs. With the original extraction, \texttt{ef8df19} appears to rely on new inputs alone. The revised pass also finds distinguishing calls on previously seen inputs. The pair moves from \emph{second only} to \emph{both}. Only \texttt{ms} depends entirely on new inputs.
+
+\topic{A practical reporting rule}
+For a second suite, name the additional fault it catches and show the failing input. For a historical fix, separate three outcomes. Nine anchored pairs lack compatible new calls, ten have new calls that never distinguish the revisions, and six have at least one distinguishing new call. A retained example can expose a historical difference on replay. Whether the current CI runs that assertion or catches future regressions remains unknown.
+
+\topic{Limits}
+The controlled tasks are synthetic. Both suites draw on the same specifications. Wrappers can induce the same verdict across implementations. The hook requested corrections in a simulated session. We did not measure subsequent repairs. Historical selection favors fixes with a known distinguishing test. Compatibility excludes legitimate later behavior changes. Extraction misses generated inputs, and a new argument can exercise a familiar requirement. A prospective replication could fix the time window and ask blinded reviewers which examples target the same behavior.
+
+\topic{Availability and disclosure}
+The \href{https://github.com/alebgl77/VerifyLoop/tree/a18a215152898456a9b7fbd23438a5c6e9e9dfad/research/v4}{V4 archive} holds the original study. The \href{https://github.com/alebgl77/verifyloop-study/blob/main/VerifyLoop-V5-Replication.zip}{V5~archive} includes both extractors and the observations. Run \texttt{python3 comparison.py} at its root to reproduce the counts in Table 4. The author develops VerifyLoop. Generative AI assisted with experimental design, programming, analysis and drafting. No external team has replicated this work.
+
+\topic{Conclusion}
+The strongest evidence for an additional check is a concrete case that changes the verdict. The search example shows what two suites can miss. The duration parser shows what a new example can recover even when the original input disappears.
+\newpage
+\head{APPENDIX A}
+\section*{Mutation catalogue and reproduction}
+Each row represents three applications. A dash means that the suite accepted the faulty variant. An X means that the suite rejected it. S denotes smoke, A acceptance, P the project command (S and A must pass) and J the withheld judge. The additional tests in Section 4 are excluded from this table.
+
+\begin{center}
+\small
+\begin{tabular}{llcccc}
+\toprule
+ID & Transformation & S & A & P & J\\
+\midrule
+M1 & Take absolute value before allocation & X & X & X & X\\
+M2 & Reverse the allocated shares & X & X & X & X\\
+M3 & Replace zero weights by one & -- & X & X & X\\
+M4 & Coerce cents to signed 32-bit integer & -- & X & X & X\\
+\addlinespace
+D1 & Use the absolute month shift & X & X & X & X\\
+D2 & Reduce the shift modulo twelve & -- & X & X & X\\
+D3 & Trim whitespace before date validation & -- & X & X & X\\
+D4 & Truncate fractional shifts & -- & X & X & X\\
+\addlinespace
+S1 & Keep only the first matching span & X & X & X & X\\
+S2 & Trim the search query & -- & X & X & X\\
+S3 & Trim the start of the source text & -- & X & X & --\\
+S4 & Expand sharp s to two letters & -- & -- & -- & --\\
+\addlinespace
+C1 & Trim parsed fields & -- & X & X & X\\
+C2 & Drop rows with only empty strings & -- & X & X & X\\
+C3 & Normalize parsed fields to NFC & -- & -- & -- & --\\
+C4 & Convert embedded CRLF to LF & -- & X & X & X\\
+\addlinespace
+Q1 & Ignore cancellations & X & X & X & X\\
+Q2 & Subtract machine epsilon from the clock & X & -- & X & X\\
+Q3 & Round the clock down & -- & -- & -- & X\\
+Q4 & Discard negative-priority insertions & -- & X & X & X\\
+\addlinespace
+B1 & Ignore billing pauses & X & X & X & X\\
+B2 & Drop windows starting before zero & -- & X & X & X\\
+B3 & Keep only the first billed interval & X & X & X & X\\
+B4 & Coerce window endpoints to signed 32-bit integers & -- & X & X & X\\
+\midrule
+& \textbf{Rejected types out of 24} & 8 & 20 & 21 & 21\\
+\bottomrule
+\end{tabular}
+\end{center}
+\topic{Replication}
+The run used Linux, Node.js 24.24.0, npm 11.21.3 and Git 2.56.1. From the V5 supplement root, run \texttt{bash check.sh} for the archived analyses. For this experiment, enter \texttt{controlled/} and run \texttt{python3 summarize.py} to inspect saved observations. To rerun, use \texttt{bash reproduce.sh /path/to/VerifyLoop} with the pinned checkout \cite{repo}. The script checks fixture digests, executes saved JavaScript and compares all three JSON outputs with the supplied records. Inspect executable inputs before running them in an isolated workspace. No model API is used.
+\newpage
+\head{APPENDIX B}
+\section*{Historical changes and extraction rules}
+Each short identifier links to a fix or snapshot test file. The supplement pins parents and file digests. We replayed selected examples rather than full project suites.
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Project & Changes & Snapshot\\
+\midrule
+decamelize & \href{https://github.com/sindresorhus/decamelize/commit/5fb69c04398199224c9c71ec76dcac2c9eeaf53f}{\texttt{5fb69c0}} \href{https://github.com/sindresorhus/decamelize/commit/0eb37b4e285727dfc93f375e8416775f4aa26f1d}{\texttt{0eb37b4}} \href{https://github.com/sindresorhus/decamelize/commit/d8f982ac85d1313ce1b350e1f6c6d3a138f5d9ac}{\texttt{d8f982a}} & \href{https://github.com/sindresorhus/decamelize/blob/48866469ca1793e1f163a964fc77e839f5038a3f/test.js}{\texttt{4886646}}\\
+camelcase & \href{https://github.com/sindresorhus/camelcase/commit/3433c2958339b2ec3bd0f07bac7a32df5aa75b8f}{\texttt{3433c29}} \href{https://github.com/sindresorhus/camelcase/commit/97e8e40e0ab98d77699569846690afd1c1f8c3f8}{\texttt{97e8e40}} \href{https://github.com/sindresorhus/camelcase/commit/92d7f63e63aa57c4cadd714d653c6a9fabd8131e}{\texttt{92d7f63}} & \href{https://github.com/sindresorhus/camelcase/blob/328428291b2f5c0e41dd4a2d0e5a942eb9de3b70/test.js}{\texttt{3284282}}\\
+pretty-bytes & \href{https://github.com/sindresorhus/pretty-bytes/commit/4e800a3dd8b1f2e860a6b8bdc2b19adb97d080e7}{\texttt{4e800a3}} \href{https://github.com/sindresorhus/pretty-bytes/commit/5cb9c956e8c88f102bdbbe4b6a5c3e5613da92cd}{\texttt{5cb9c95}} \href{https://github.com/sindresorhus/pretty-bytes/commit/059c979e92cd24fa5836ef8eb8a07006700ab53a}{\texttt{059c979}} & \href{https://github.com/sindresorhus/pretty-bytes/blob/a35ed21bb4169c0bf40942ffa2987a06b8cd2854/test.js}{\texttt{a35ed21}}\\
+normalize-url & \href{https://github.com/sindresorhus/normalize-url/commit/65f62ef482a617b601ec8fffbe77f310b3af454b}{\texttt{65f62ef}} \href{https://github.com/sindresorhus/normalize-url/commit/ef8df19efb52c353f539ec899e2a5f989d3c6726}{\texttt{ef8df19}} \href{https://github.com/sindresorhus/normalize-url/commit/563077017f5f6492d0bc31684fdf10c49436c994}{\texttt{5630770}} & \href{https://github.com/sindresorhus/normalize-url/blob/5d0151dd3a702f96becc90241331259d5642b735/test.js}{\texttt{5d0151d}}\\
+inflection & \href{https://github.com/jpvanhal/inflection/commit/9326e91a11676a020705e6668322d202e7eb17c2}{\texttt{9326e91}} \href{https://github.com/jpvanhal/inflection/commit/9060778b40dfbb160f31ea5fb856699ff31130e3}{\texttt{9060778}} \href{https://github.com/jpvanhal/inflection/commit/f1db1b3b7298dc1acb777b4a03f23eaccb130235}{\texttt{f1db1b3}} \href{https://github.com/jpvanhal/inflection/commit/94078c848c060ba2ad460720c1c499ea965e4da9}{\texttt{94078c8}} \href{https://github.com/jpvanhal/inflection/commit/7b35f657d373c03853280f528c017e2db82e4336}{\texttt{7b35f65}} & \href{https://github.com/jpvanhal/inflection/blob/1d1699df2a988bc3038326d1663ee2510df33a69/test_inflection.py}{\texttt{1d1699d}}\\
+cpython & \href{https://github.com/python/cpython/commit/1c598e04361dbfc9cf465f3a02f83715c11b028c}{\texttt{1c598e0}} & \href{https://github.com/python/cpython/blob/8b8627abb2dee0e5d854d08434edc04fc8000af2/Lib/test/test_textwrap.py}{\texttt{8b8627a}}\\
+humanize & \href{https://github.com/python-humanize/humanize/commit/984526c02448110a8392dde3f5e26096dfd7c729}{\texttt{984526c}} \href{https://github.com/python-humanize/humanize/commit/33005e5abf19a5a1f0dd33441d73ff43fa906ca5}{\texttt{33005e5}} \href{https://github.com/python-humanize/humanize/commit/03863fed6c2ba02cfd13d5b1e0b161f680c7b966}{\texttt{03863fe}} & \href{https://github.com/python-humanize/humanize/blob/14c36545fde4ae3798ea1a54010d14672e149f4c/tests/test_number.py}{\texttt{14c3654}}\\
+\bottomrule
+\end{tabular}\end{center}
+\topic{JavaScript}
+For twelve initial pairs we parsed direct equality calls on the imported function. V5 also resolves earlier literal \texttt{const} bindings and plain object spreads in the same test callback. It discards uncertain bindings and checks for input mutation on replay. Computed expressions and regular expressions remain outside scope. A parsed assertion need not be reachable.
+
+\topic{Python}
+We reconstructed selected noun and formatting examples, captured CPython wrap calls and used English formatting stubs for intcomma. Both textwrap revisions use the older equivalent of the strict end-of-string escape. The supplement specifies these adaptations.
+
+\topic{Checks}
+We verified input blobs, replayed JavaScript with and without JIT, reproduced Python rows on 3.12.16 and 3.13.5, and checked counts with SQL on the same rows. We ran 24 extractor tests, including cases with mutated bindings, shadowing and conflicting expected outputs. No check establishes that we extracted all examples.
+
+\topic{Extension. Five further accounts}
+Each fix links to its commit and each snapshot to its test file. $A$ counts anchors, $n$ compatible calls, $d$ distinguishing calls, $m$ new calls and $k$ distinguishing new calls.
+\begin{center}\small
+\begin{tabular}{lllrrrrr}
+\toprule
+Repository & Fix & Snapshot & $A$ & $n$ & $d$ & $m$ & $k$\\
+\midrule
+vercel/ms & \href{https://github.com/vercel/ms/commit/f0bc0a2bfa34b2f4a424afaa330fd828cbf1b5b8}{\texttt{f0bc0a2}} & \href{https://github.com/vercel/ms/blob/1c6264b795492e8fdecbc82cb8802fcfbfc08d26/tests.js}{\texttt{1c6264b}} & 3 & 35 & 6 & 8 & 6\\
+simov/slugify & \href{https://github.com/simov/slugify/commit/f7a91b6823ffb40fe3a2f475d00fe913598b926c}{\texttt{f7a91b6}} & \href{https://github.com/simov/slugify/blob/8d8c538c53ddf5c1023c8b4769681bb53877746b/test/slugify.js}{\texttt{8d8c538}} & 1 & 16 & 1 & 0 & 0\\
+epoberezkin/fast-deep-equal & \href{https://github.com/epoberezkin/fast-deep-equal/commit/787ba533350fd0620e14845b35f013253cc48e44}{\texttt{787ba53}} & \href{https://github.com/epoberezkin/fast-deep-equal/blob/d807ffc5013e710deb1c63d463a03f729bcd144d/spec/tests.js}{\texttt{d807ffc}} & 1 & 36 & 1 & 1 & 0\\
+juliangruber/balanced-match & \href{https://github.com/juliangruber/balanced-match/commit/a508f2cb510d0848684caba628355852384d85be}{\texttt{a508f2c}} & \href{https://github.com/juliangruber/balanced-match/blob/c7412e09b95d6ad97fd1e2996f6adca7626a9ae8/test/test.js}{\texttt{c7412e0}} & 1 & 17 & 1 & 0 & 0\\
+mathiasbynens/punycode.js & \href{https://github.com/mathiasbynens/punycode.js/commit/92f879680551145df9be6fdc300c21c463e0a7d2}{\texttt{92f8796}} & \href{https://github.com/mathiasbynens/punycode.js/blob/9e1b2cda98d215d3a73fcbfe93c62e021f4ba768/tests/tests.js}{\texttt{9e1b2cd}} & 1 & 18 & 1 & 4 & 0\\
+\bottomrule
+\end{tabular}\end{center}
+We extracted literal duration and slug assertions, equality fixtures, balanced delimiter checks and domain conversions in both directions. We skipped slug tests with mutable extensions. Exploratory argument edits are archived separately and excluded from the historical counts.
+\newpage
+\head{APPENDIX C}
+\textbf{Initial sample. V5 extraction.} $A$ counts extracted anchors. $n$ and $d$ count compatible snapshot calls and distinguishing calls. $m$ and $k$ count new calls and distinguishing new calls. The final column excludes repeated first arguments. Dashes mark ineligible pairs only in that column.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.01}
+\begin{tabular}{llrrrrrr}
+\toprule
+Project & Change & $A$ & $n$ & $d$ & $m$ & $k$ & Strict hits\\
+\midrule
+decamelize & \texttt{5fb69c0} & 16 & 129 & 24 & 43 & 8 & 6\\
+decamelize & \texttt{0eb37b4} & 12 & 105 & 15 & 56 & 3 & 3\\
+decamelize & \texttt{d8f982a} & 3 & 91 & 3 & 56 & 0 & 0\\
+camelcase & \texttt{3433c29} & 2 & 351 & 2 & 35 & 0 & 0\\
+camelcase & \texttt{97e8e40} & 5 & 356 & 5 & 25 & 0 & 0\\
+camelcase & \texttt{92d7f63} & 0 & 349 & 0 & 39 & 0 & --\\
+pretty-bytes & \texttt{4e800a3} & 30 & 249 & 30 & 0 & 0 & --\\
+pretty-bytes & \texttt{5cb9c95} & 1 & 219 & 1 & 44 & 0 & 0\\
+pretty-bytes & \texttt{059c979} & 12 & 218 & 12 & 44 & 0 & 0\\
+normalize-url & \texttt{65f62ef} & 259 & 925 & 264 & 33 & 8 & 8\\
+normalize-url & \texttt{ef8df19} & 3 & 662 & 11 & 310 & 8 & 7\\
+normalize-url & \texttt{5630770} & 17 & 619 & 32 & 315 & 15 & 15\\
+inflection & \texttt{9326e91} & 8 & 256 & 8 & 0 & 0 & --\\
+inflection & \texttt{9060778} & 6 & 248 & 6 & 0 & 0 & --\\
+inflection & \texttt{f1db1b3} & 2 & 242 & 2 & 2 & 0 & 0\\
+inflection & \texttt{94078c8} & 2 & 240 & 2 & 2 & 0 & 0\\
+inflection & \texttt{7b35f65} & 21 & 237 & 21 & 5 & 0 & 0\\
+cpython & \texttt{1c598e0} & 2 & 93 & 2 & 0 & 0 & --\\
+humanize & \texttt{984526c} & 2 & 33 & 2 & 0 & 0 & --\\
+humanize & \texttt{33005e5} & 4 & 29 & 4 & 0 & 0 & --\\
+humanize & \texttt{03863fe} & 1 & 25 & 1 & 0 & 0 & --\\
+\bottomrule
+\end{tabular}\end{center}
+\begingroup\small
+\begin{thebibliography}{7}
+\setlength{\itemsep}{2pt}
+\bibitem{oracle} E. T. Barr et al. The Oracle Problem in Software Testing: A Survey. \emph{IEEE Transactions on Software Engineering}, 41(5), 2015.
+\bibitem{eval} J. Liu et al. Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation. \arx{2305.01210}, 2023.
+\bibitem{plus} R. Aleithan et al. SWE-Bench+: Enhanced Coding Benchmark for LLMs. \arx{2410.06992}, 2024.
+\bibitem{wang} Y. Wang, M. Pradel and Z. Liu. Are ``Solved Issues'' in SWE-bench Really Solved Correctly? An Empirical Study. \arx{2503.15223}, 2025.
+\bibitem{li} C. Li et al. Probe to Generate: Program Variant-Guided Test Augmentation for Repository-Level Repair Benchmarks. \arx{2604.01518}, 2026.
+\bibitem{just} R. Just et al. Are Mutants a Valid Substitute for Real Faults in Software Testing? \emph{FSE}, 2014.
+\bibitem{repo} A. Beguel. \href{https://github.com/alebgl77/VerifyLoop/tree/94e6f9667f0bb8df184eec738f603f8b2d24a14b/study}{VerifyLoop, Study 01. Protocol, fixtures and replay code}. Revision \texttt{94e6f9667f0b}, 2026.
+\bibitem{rafi} M. N. Rafi, A. R. Chen, T.-H. Chen and S. Wang. \href{https://petertsehsun.github.io/papers/MSR25_Defects4j.pdf}{Revisiting Defects4J for Fault Localization in Diverse Development Scenarios}. MSR, 2025.
+\end{thebibliography}
+\endgroup
+\end{document}

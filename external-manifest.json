@@ -1,0 +1,342 @@
+[
+  {
+    "repo": "sindresorhus/decamelize",
+    "h": "48866469ca1793e1f163a964fc77e839f5038a3f",
+    "cases": [
+      {
+        "sha": "5fb69c04398199224c9c71ec76dcac2c9eeaf53f",
+        "title": "Fix splitting plural acronyms"
+      },
+      {
+        "sha": "0eb37b4e285727dfc93f375e8416775f4aa26f1d",
+        "title": "Fix splitting words with decomposed accents"
+      },
+      {
+        "sha": "d8f982ac85d1313ce1b350e1f6c6d3a138f5d9ac",
+        "title": "Fix separator with `$` replacement patterns not being inserted literally"
+      }
+    ],
+    "records": [
+      {
+        "ref": "5fb69c04398199224c9c71ec76dcac2c9eeaf53f^",
+        "path": "test.js",
+        "blob": "ba70e1e1e7c94ab10bd550115dd4adfc66f880e5"
+      },
+      {
+        "ref": "5fb69c04398199224c9c71ec76dcac2c9eeaf53f^",
+        "path": "index.js",
+        "blob": "fc76057639effc0afc27e984776056e3f48702cd"
+      },
+      {
+        "ref": "5fb69c04398199224c9c71ec76dcac2c9eeaf53f",
+        "path": "index.js",
+        "blob": "78f521dba94f15d610a9d3ff53f1c67b73273f51"
+      },
+      {
+        "ref": "5fb69c04398199224c9c71ec76dcac2c9eeaf53f",
+        "path": "test.js",
+        "blob": "709a5a0ccf788020dbca6004d2f5e25d823dd402"
+      },
+      {
+        "ref": "0eb37b4e285727dfc93f375e8416775f4aa26f1d^",
+        "path": "index.js",
+        "blob": "b0d992240d0ce13b7057dc5c454d3a64544073a8"
+      },
+      {
+        "ref": "0eb37b4e285727dfc93f375e8416775f4aa26f1d^",
+        "path": "test.js",
+        "blob": "6d77c02dcb53aff1c7e8e0d10d20530909789f8b"
+      },
+      {
+        "ref": "0eb37b4e285727dfc93f375e8416775f4aa26f1d",
+        "path": "test.js",
+        "blob": "ba70e1e1e7c94ab10bd550115dd4adfc66f880e5"
+      },
+      {
+        "ref": "0eb37b4e285727dfc93f375e8416775f4aa26f1d",
+        "path": "index.js",
+        "blob": "fc76057639effc0afc27e984776056e3f48702cd"
+      },
+      {
+        "ref": "d8f982ac85d1313ce1b350e1f6c6d3a138f5d9ac^",
+        "path": "index.js",
+        "blob": "6f8242a5b0ddb701f44afc2478d978370f7d9355"
+      },
+      {
+        "ref": "d8f982ac85d1313ce1b350e1f6c6d3a138f5d9ac^",
+        "path": "test.js",
+        "blob": "0fb838dffd54fa86bf13cf4535789578cb48508b"
+      },
+      {
+        "ref": "d8f982ac85d1313ce1b350e1f6c6d3a138f5d9ac",
+        "path": "test.js",
+        "blob": "6d77c02dcb53aff1c7e8e0d10d20530909789f8b"
+      },
+      {
+        "ref": "d8f982ac85d1313ce1b350e1f6c6d3a138f5d9ac",
+        "path": "index.js",
+        "blob": "b0d992240d0ce13b7057dc5c454d3a64544073a8"
+      },
+      {
+        "ref": "48866469ca1793e1f163a964fc77e839f5038a3f",
+        "path": "test.js",
+        "blob": "1187d71917a61d38d5b84555bd99a85703bafb91"
+      }
+    ]
+  },
+  {
+    "repo": "sindresorhus/camelcase",
+    "h": "328428291b2f5c0e41dd4a2d0e5a942eb9de3b70",
+    "cases": [
+      {
+        "sha": "3433c2958339b2ec3bd0f07bac7a32df5aa75b8f",
+        "title": "Fix `preserveConsecutiveUppercase` when `capitalizeAfterNumber` is false"
+      },
+      {
+        "sha": "97e8e40e0ab98d77699569846690afd1c1f8c3f8",
+        "title": "Fix what counts as a digit run"
+      },
+      {
+        "sha": "92d7f63e63aa57c4cadd714d653c6a9fabd8131e",
+        "title": "Handle astral plane letters as code points"
+      }
+    ],
+    "records": [
+      {
+        "ref": "3433c2958339b2ec3bd0f07bac7a32df5aa75b8f^",
+        "path": "index.js",
+        "blob": "fa11fa8845e6a00e7b0fc3da860cd6d21f936231"
+      },
+      {
+        "ref": "3433c2958339b2ec3bd0f07bac7a32df5aa75b8f^",
+        "path": "test.js",
+        "blob": "38ecbddd0d470056080f4a7653655b124e4ba8a4"
+      },
+      {
+        "ref": "3433c2958339b2ec3bd0f07bac7a32df5aa75b8f",
+        "path": "index.js",
+        "blob": "c71a9c6f3a2857eb6e6a257bb325272d4b3e8735"
+      },
+      {
+        "ref": "3433c2958339b2ec3bd0f07bac7a32df5aa75b8f",
+        "path": "test.js",
+        "blob": "83791dc3326aa90a993e0795a6fff00bd44103b7"
+      },
+      {
+        "ref": "97e8e40e0ab98d77699569846690afd1c1f8c3f8^",
+        "path": "index.js",
+        "blob": "c71a9c6f3a2857eb6e6a257bb325272d4b3e8735"
+      },
+      {
+        "ref": "97e8e40e0ab98d77699569846690afd1c1f8c3f8^",
+        "path": "test.js",
+        "blob": "83791dc3326aa90a993e0795a6fff00bd44103b7"
+      },
+      {
+        "ref": "97e8e40e0ab98d77699569846690afd1c1f8c3f8",
+        "path": "index.js",
+        "blob": "5fc7b3b69527864d5f112e5e1bbffc57121b918a"
+      },
+      {
+        "ref": "97e8e40e0ab98d77699569846690afd1c1f8c3f8",
+        "path": "test.js",
+        "blob": "75fd1fca6059167038b028a730b9d62fc13cf0b2"
+      },
+      {
+        "ref": "92d7f63e63aa57c4cadd714d653c6a9fabd8131e^",
+        "path": "index.js",
+        "blob": "0c1520240d3d8969d6ae052adc8dab6f633a6ed6"
+      },
+      {
+        "ref": "92d7f63e63aa57c4cadd714d653c6a9fabd8131e^",
+        "path": "test.js",
+        "blob": "aa724c66f30a1803e189c3f8d03648d882561252"
+      },
+      {
+        "ref": "92d7f63e63aa57c4cadd714d653c6a9fabd8131e",
+        "path": "index.js",
+        "blob": "fa11fa8845e6a00e7b0fc3da860cd6d21f936231"
+      },
+      {
+        "ref": "92d7f63e63aa57c4cadd714d653c6a9fabd8131e",
+        "path": "test.js",
+        "blob": "38ecbddd0d470056080f4a7653655b124e4ba8a4"
+      },
+      {
+        "ref": "328428291b2f5c0e41dd4a2d0e5a942eb9de3b70",
+        "path": "test.js",
+        "blob": "bf7de19d930652d758f070f7c1d4b056aaeb89ce"
+      }
+    ]
+  },
+  {
+    "repo": "sindresorhus/pretty-bytes",
+    "h": "a35ed21bb4169c0bf40942ffa2987a06b8cd2854",
+    "cases": [
+      {
+        "sha": "4e800a3dd8b1f2e860a6b8bdc2b19adb97d080e7",
+        "title": "Fix formatting edge cases and validate options"
+      },
+      {
+        "sha": "5cb9c956e8c88f102bdbbe4b6a5c3e5613da92cd",
+        "title": "Fix fractional digit formatting when localization is disabled (#92)"
+      },
+      {
+        "sha": "059c979e92cd24fa5836ef8eb8a07006700ab53a",
+        "title": "Fix rounding across unit boundaries"
+      }
+    ],
+    "records": [
+      {
+        "ref": "4e800a3dd8b1f2e860a6b8bdc2b19adb97d080e7^",
+        "path": "test.js",
+        "blob": "f98bff5c1e1bae5266244726efe3c65d2cc0f592"
+      },
+      {
+        "ref": "4e800a3dd8b1f2e860a6b8bdc2b19adb97d080e7^",
+        "path": "index.js",
+        "blob": "8f43103f61f8cf85e15ea04cbc4fd6574dce17eb"
+      },
+      {
+        "ref": "4e800a3dd8b1f2e860a6b8bdc2b19adb97d080e7",
+        "path": "index.js",
+        "blob": "c5f37aba95ccdc8534ce665132a0c2754b3b024d"
+      },
+      {
+        "ref": "4e800a3dd8b1f2e860a6b8bdc2b19adb97d080e7",
+        "path": "test.js",
+        "blob": "cf4a4d949ff3b81e756b2909c63ee3ead61bcd95"
+      },
+      {
+        "ref": "5cb9c956e8c88f102bdbbe4b6a5c3e5613da92cd^",
+        "path": "test.js",
+        "blob": "1b5d04ae702392370253dbff7e5ab24b829de79a"
+      },
+      {
+        "ref": "5cb9c956e8c88f102bdbbe4b6a5c3e5613da92cd^",
+        "path": "index.js",
+        "blob": "451bb457fc458b465afe92f37af976c9e5bd61a8"
+      },
+      {
+        "ref": "5cb9c956e8c88f102bdbbe4b6a5c3e5613da92cd",
+        "path": "index.js",
+        "blob": "eaa9ce415b8ffcea27ba9eea1842fd0494e23b07"
+      },
+      {
+        "ref": "5cb9c956e8c88f102bdbbe4b6a5c3e5613da92cd",
+        "path": "test.js",
+        "blob": "fe0800ee3609ea1c7cb77dba0a03228c0433b804"
+      },
+      {
+        "ref": "059c979e92cd24fa5836ef8eb8a07006700ab53a^",
+        "path": "index.js",
+        "blob": "6a85f2f0e20c3a71d8ca2b7600f4857f4169c32f"
+      },
+      {
+        "ref": "059c979e92cd24fa5836ef8eb8a07006700ab53a^",
+        "path": "test.js",
+        "blob": "1433027004ea107019b78f3165ce92c92afffa2f"
+      },
+      {
+        "ref": "059c979e92cd24fa5836ef8eb8a07006700ab53a",
+        "path": "index.js",
+        "blob": "451bb457fc458b465afe92f37af976c9e5bd61a8"
+      },
+      {
+        "ref": "059c979e92cd24fa5836ef8eb8a07006700ab53a",
+        "path": "test.js",
+        "blob": "1b5d04ae702392370253dbff7e5ab24b829de79a"
+      },
+      {
+        "ref": "a35ed21bb4169c0bf40942ffa2987a06b8cd2854",
+        "path": "test.js",
+        "blob": "cf4a4d949ff3b81e756b2909c63ee3ead61bcd95"
+      }
+    ]
+  },
+  {
+    "repo": "sindresorhus/normalize-url",
+    "h": "5d0151dd3a702f96becc90241331259d5642b735",
+    "cases": [
+      {
+        "sha": "65f62ef482a617b601ec8fffbe77f310b3af454b",
+        "title": "Fix the scheme, host, port, path, query, fragment and data URL normalization"
+      },
+      {
+        "sha": "ef8df19efb52c353f539ec899e2a5f989d3c6726",
+        "title": "Fix `removeExplicitPort` option not working for `localhost`"
+      },
+      {
+        "sha": "563077017f5f6492d0bc31684fdf10c49436c994",
+        "title": "Preserve percent-encoded reserved query characters"
+      }
+    ],
+    "records": [
+      {
+        "ref": "65f62ef482a617b601ec8fffbe77f310b3af454b^",
+        "path": "index.js",
+        "blob": "cf03d4fbdfb087e21f8a5b84c03de3c725213fc3"
+      },
+      {
+        "ref": "65f62ef482a617b601ec8fffbe77f310b3af454b^",
+        "path": "test.js",
+        "blob": "6bfd871fd9316a47da86053aebb1e5d88d7420e3"
+      },
+      {
+        "ref": "65f62ef482a617b601ec8fffbe77f310b3af454b",
+        "path": "index.js",
+        "blob": "d71ac4d3f5f5a5c3bc6d87c86be8c379093fc25c"
+      },
+      {
+        "ref": "65f62ef482a617b601ec8fffbe77f310b3af454b",
+        "path": "test.js",
+        "blob": "25e71cf2a806380ada424d8d9e3451700bd24d7a"
+      },
+      {
+        "ref": "ef8df19efb52c353f539ec899e2a5f989d3c6726^",
+        "path": "index.js",
+        "blob": "cea06b3ee74a0454c4648a7ef63a758b4d39aaab"
+      },
+      {
+        "ref": "ef8df19efb52c353f539ec899e2a5f989d3c6726^",
+        "path": "test.js",
+        "blob": "e38b6090b8660aacf4ed2c7cd61f0ca3e12a2de7"
+      },
+      {
+        "ref": "ef8df19efb52c353f539ec899e2a5f989d3c6726",
+        "path": "index.js",
+        "blob": "cf03d4fbdfb087e21f8a5b84c03de3c725213fc3"
+      },
+      {
+        "ref": "ef8df19efb52c353f539ec899e2a5f989d3c6726",
+        "path": "test.js",
+        "blob": "6bfd871fd9316a47da86053aebb1e5d88d7420e3"
+      },
+      {
+        "ref": "563077017f5f6492d0bc31684fdf10c49436c994^",
+        "path": "index.js",
+        "blob": "e819fb60482ff62da9b414053ab5010c04b2e209"
+      },
+      {
+        "ref": "563077017f5f6492d0bc31684fdf10c49436c994^",
+        "path": "test.js",
+        "blob": "6d43e13bc15c52a19f3a0c7e18d6d95d268e6f9d"
+      },
+      {
+        "ref": "563077017f5f6492d0bc31684fdf10c49436c994",
+        "path": "index.js",
+        "blob": "3d40592875b2ae3c9c8a374778d421478b7029c7"
+      },
+      {
+        "ref": "563077017f5f6492d0bc31684fdf10c49436c994",
+        "path": "test.js",
+        "blob": "3ee32d1e6dcf45a09540c4ffe0b7b26494791e6e"
+      },
+      {
+        "ref": "5d0151dd3a702f96becc90241331259d5642b735",
+        "path": "test.js",
+        "blob": "98ea193536da3f9e9a9ce653134450661873074a"
+      }
+    ]
+  }
+]
